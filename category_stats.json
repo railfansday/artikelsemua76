@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-28T10:55:16.732718",
+  "total_articles": 3954,
+  "by_category": {
+    "General": 3468,
+    "Gadgets": 131,
+    "AI & Tech": 136,
+    "Business & Policy": 163,
+    "Hardware & Chips": 41,
+    "EV & Auto": 15
+  },
+  "top_sources": {
+    "Co": 875,
+    "Cbssports": 174,
+    "Yahoo": 150,
+    "Dw": 145,
+    "Dailymail": 135,
+    "Theguardian": 105,
+    "Sempremilan": 100,
+    "Talksport": 100,
+    "Mashable": 100,
+    "90min": 90,
+    "CNBC": 88,
+    "Nature": 75,
+    "Football": 73,
+    "Sciencedaily": 60,
+    "NY Times": 59
+  }
+}
