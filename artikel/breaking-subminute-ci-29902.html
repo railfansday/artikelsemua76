@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Subminute CI</title>
+    <meta name="description" content="Over a weekend in August, we migrated our entire codebase to a monorepo and brought its median CI time to under 1 minute. We've held it there, while signif">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/breaking-subminute-ci-29902.html">
+    <meta property="og:title" content="Breaking: Subminute CI">
+    <meta property="og:description" content="Over a weekend in August, we migrated our entire codebase to a monorepo and brought its median CI time to under 1 minute. We've held it there, while signif">
+    <meta property="og:image" content="https://engineering.moab.com/og-image.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/breaking-subminute-ci-29902.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Subminute CI", "image": ["https://engineering.moab.com/og-image.png"], "datePublished": "2026-12-02T17:54:06", "dateModified": "2026-12-03T06:33:38.255947", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/breaking-subminute-ci-29902.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Subminute CI</h1>
+        <div class="meta-line">🌐 Source: <strong>Moab</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 4 min read (840 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Over a weekend in August, we migrated our entire codebase to a monorepo and brought its median CI time to under 1 minute.</li><li style='margin-bottom:6px;'>We've held it there, while significantly increasing our test count.</li><li style='margin-bottom:6px;'>In a recent development, moab's product is an enterprise resource planning (ERP) system for equipment businesses.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-29902"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-29902"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-29902"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Breaking: Subminute CI" loading="lazy" src="https://engineering.moab.com/og-image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-29902">Over a weekend in August, we migrated our entire codebase to a monorepo and brought its median CI time to under 1 minute.</p>
+<p>We've held it there, while significantly increasing our test count.</p>
+<p>In a recent development, moab's product is an enterprise resource planning (ERP) system for equipment businesses. Our customers rely on it as their financial source of truth.</p>
+<p>In the early days of Moab, fast CI was easy. With a small codebase using pytest and xdist on a GitHub Actions runner, CI can complete in under a minute. The hard part is keeping it fast while scaling. Moab now powers some very large businesses. Our codebase contains millions of lines of code, and the quantum of tests we had added to ensure correctness at scale considerably slowed down CI. In advance of publishing this post, we tried running our CI on GitHub Actions using our initial pytest and xdist setup. We'd like to tell you how long it took to complete, but the initial run timed out after 3 hours.</p>
+<p>Fast CI shortens our iteration loop, especially for our agents. Most engineers are now juggling tens of project threads, and CI is the bottleneck on closing each one out. With fast CI, we can respond to customer requests, fix bugs, and generally ship the broad range of capabilities required for an ERP extremely quickly.</p>
+<p>Apart from the obvious benefits, fast CI is meaningful as it's a sort of internal diagnostic test for technical understanding and team alignment. Lowering CI time requires understanding every layer of the stack. Any team can claim they do, but this exercise highlights some hard proof. Keeping it low requires total team alignment, since any one engineer can degrade the objective by pushing aberrantly slow tests. We think CI time is one of the best proxies for engineering culture.</p>
+<p>In a recent development, our stack is AWS, Terraform, Python, Flask, SQLAlchemy, Postgres, and React.js with TypeScript. We achieved subminute CI by collectively sweating every second of wasted time at every layer of the stack.</p>
+<p>Inspired by Boris Cherny's claimed use of Fable to reduce CI time, we used LLMs to uncover many of these optimization opportunities.</p>
+<p>The changes we made follow four themes: Parallelism, Caching, Hardware, and Elimination.</p>
+<p>More than anything, this keeps our CI time flat as our test count rises.</p>
+<p>We initialize our app, freeze it, and then fork it to match the number of available vCPUs in the runner pool.</p>
+<p id="sec-mid-29902">Unit tests are distributed across runners using execution time metrics from previous runs. Within each runner, the tests are distributed among processes using the Longest Processing Time heuristic. Tests without time metrics are deterministically spread out across runners using hash partitioning.</p>
+<p>We also minimize interdependence between actions in the CI workflow. We run every check as a separate job. If jobs in the critical path don't have to be sequential, we make sure that they aren't.</p>
+<p>We attach a storage volume to test runners that persists data across executions. We use this scheme to save on both repeated computation and network requests.</p>
+<p>Recent findings suggest that we have a git mirror of our application code on the disk, avoiding a full GitHub checkout. Now each run only requires a shallow fetch from GitHub.</p>
+<p>Recent findings suggest that docker images live on the disk as well, avoiding a lot of build time. We have a job to bake fresh images as needed. We restart Docker with the entire Docker data root directory coming from the disk. We warm the disk by running reads on the Docker images and application source code, so subsequent reads hit loaded pages.</p>
+<p>A snapshot of the development database lives in Amazon S3. Pulling the snapshot avoids DDL operations to construct the schema and reduces time spent loading fixtures. Migrations are applied to this snapshot if the PR contains them.</p>
+<p>We use a vendor to access fast runners.</p>
+<p>In a recent development, the time between a code push and the runner starting to execute can add a significant amount of CI time. Most of our jobs use 16 vCPU Ubuntu x64 runners and start within 8 to 12 seconds. We profiled startup time across different machine sizes and in our testing found that two 16 vCPU machines start faster than a single 32 vCPU machine.</p>
+<p>Industry observers note that when striving to measure CI time in seconds, small wins are worth pursuing. Every abstraction and ounce of complexity has to pay its weight. Understanding the layers of abstraction in your stack such that you can delete the ones you don't need is key to eking out speed boosts.</p>
+<p>Recent findings suggest that notably, we intentionally avoided trying to predict which unit tests are in scope based on the PR changes. We always run every single unit test. We're the source of truth for our customers, so we decided this tradeoff wasn't worth the speed boost.</p>
+<p id="sec-end-29902">Thank you to Pavel Asparouhov, Shreyan Jain, Yunyu Lin, Jiajun Xu, and Jason Katzer for reading drafts of this.</p>
+<p style="margin-top: 25px;">
+<a href="https://engineering.moab.com/posts/subminute-ci/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-americas-rifle-killed-her-son-she-wants-supreme-court-34902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34902. Tech Report: ‘America’s rifle’ killed her son. She wants Supreme Court to hear her pain.
+        </a>
+        
+        <a href="to-lead-the-senate-majority-a-choice-without-much-difference-34901.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34901. To lead the Senate majority, a choice without much difference
+        </a>
+        
+        <a href="after-months-of-trading-barbs-vance-and-el-sayed-meet-for-polite--34900.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34900. After months of trading barbs, Vance and El-Sayed meet for ‘polite’ talk
+        </a>
+        
+        <a href="trump-nominates-louis-gohmert-for-texas-us-attorney-position-34899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34899. Trump nominates Louis Gohmert for Texas U.S. attorney position
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
