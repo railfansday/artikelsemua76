@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-03T06:57:47.883196",
-  "total_articles": 6348,
+  "generated_at": "2026-12-04T07:43:52.603857",
+  "total_articles": 4519,
   "by_category": {
-    "General": 5062,
-    "Business & Policy": 404,
-    "Gadgets": 186,
-    "EV & Auto": 164,
-    "AI & Tech": 443,
-    "Hardware & Chips": 89
+    "General": 3659,
+    "AI & Tech": 554,
+    "Hardware & Chips": 92,
+    "Business & Policy": 107,
+    "Gadgets": 90,
+    "EV & Auto": 17
   },
   "top_sources": {
-    "Eschoolnews": 200,
-    "Electrek": 147,
-    "Yahoo": 147,
-    "Cbssports": 135,
-    "Realworkfromanywhere": 127,
-    "Rollcall": 100,
-    "Thehill": 100,
-    "Vg247": 100,
-    "Rockpapershotgun": 100,
+    "Hugging Face": 927,
+    "Sciencedaily": 118,
+    "Sitepoint": 100,
     "Eurogamer": 100,
-    "Lifehacker": 100,
-    "Weworkremotely": 99,
-    "9to5mac": 98,
-    "U": 88,
-    "Popsci": 88
+    "9to5google": 94,
+    "Eschoolnews": 93,
+    "Realworkfromanywhere": 79,
+    "Weworkremotely": 71,
+    "Explorersweb": 63,
+    "Theartnewspaper": 61,
+    "Bobvila": 60,
+    "Tomshardware": 50,
+    "Dexerto": 50,
+    "Theregister": 50,
+    "Choosefi": 50
   }
 }
