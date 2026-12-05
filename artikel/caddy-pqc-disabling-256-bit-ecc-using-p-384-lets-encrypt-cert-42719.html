@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caddy: PQC, Disabling 256-bit ECC, Using P-384 Let's Encrypt Cert</title>
+    <meta name="description" content="At Triplebit we use a custom build of Caddy to add support for a few plugins not included by default, but it is especially relevant today because we now al">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/caddy-pqc-disabling-256-bit-ecc-using-p-384-lets-encrypt-cert-42719.html">
+    <meta property="og:title" content="Caddy: PQC, Disabling 256-bit ECC, Using P-384 Let's Encrypt Cert">
+    <meta property="og:description" content="At Triplebit we use a custom build of Caddy to add support for a few plugins not included by default, but it is especially relevant today because we now al">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/caddy-pqc-disabling-256-bit-ecc-using-p-384-lets-encrypt-cert-42719.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Caddy: PQC, Disabling 256-bit ECC, Using P-384 Let's Encrypt Cert", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-05T02:33:21", "dateModified": "2026-12-05T06:38:21.787562", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/caddy-pqc-disabling-256-bit-ecc-using-p-384-lets-encrypt-cert-42719.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Caddy: PQC, Disabling 256-bit ECC, Using P-384 Let's Encrypt Cert</h1>
+        <div class="meta-line">🌐 Source: <strong>Triplebit</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 3 min read (613 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At Triplebit we use a custom build of Caddy to add support for a few plugins not included by default, but it is especially relevant today because we now also include support for secp384r1mlkem1024 and secp256r1mlkem768, neither of which Caddy natively exposes as a configuration option even though it is supported by Go.</li><li style='margin-bottom:6px;'>The context behind this change is that we believe 256-bit ECC to be unsafe, more details in our transition announcement.</li><li style='margin-bottom:6px;'>There's an open PR for this, so hopefully it's included in the next release, but in the meantime the patch is incredibly simple.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-42719"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-42719"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-42719"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Caddy: PQC, Disabling 256-bit ECC, Using P-384 Let's Encrypt Cert" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-42719">At Triplebit we use a custom build of Caddy to add support for a few plugins not included by default, but it is especially relevant today because we now also include support for secp384r1mlkem1024 and secp256r1mlkem768, neither of which Caddy natively exposes as a configuration option even though it is supported by Go.</p>
+<p>The context behind this change is that we believe 256-bit ECC to be unsafe, more details in our transition announcement. This guide deals with our webservers specifically, but may be a useful reference for your own.</p>
+<p>There's an open PR for this, so hopefully it's included in the next release, but in the meantime the patch is incredibly simple.</p>
+<p>Caddy has instructions on how to use a custom build of Caddy instead of the pre-packaged version on Debian, while retaining the ability to use Debian's systemd and other support files from their package.</p>
+<p>After following their dpkg-divert instructions, it is as easy as replacing the custom Caddy file with my latest release.</p>
+<p>Now that we have support for the latest hybrid post-quantum encryption, we need to configure each site to use these fresh security options, which we can do by adding a snippet in our Caddyfile:.</p>
+<p>For readers following along, you may wish to set profile tlsserver instead of shortlived, which will set your certificate expiration to 45 days instead of 90 days, and implement some other improvements. profile shortlived is the same, except certificates expire after 6 days, so you should be confident your certificate automation is working properly (although with Caddy it likely is). In either case, we would recommend not sticking with the default profile classic setting. More information about request profiles.</p>
+<p>According to recent reports, as noted in our earlier announcement, we will leave x25519mlkem768 (included in Caddy at the moment) and secp256r1mlkem768 (included via patch) support enabled despite their use of 256-bit ECC for the classical encryption component, because ML-KEM is already believed to be secure against classical attacks anyway, and x25519mlkem768 in particular has the widest client support. Disabling them would mean some clients would fall back to non-PQC secp384r1.</p>
+<p id="sec-mid-42719">In a recent development, if you want to enforce PQC, you can instead set curves secp384r1mlkem1024 secp256r1mlkem768 x25519mlkem768. We initiative to evaluate our current traffic to determine when it would be acceptable to make this change on our end.</p>
+<p>We use Let's Encrypt's X2 root secured with P-384 keys instead of their X1 root secured with RSA-4096 because while RSA-4096 should be secure, unfortunately the intermediate certificates underneath the X1 root are RSA-2048, which makes X1 unacceptable.</p>
+<p>Next, we import this snippet on each website:.</p>
+<p>By the end of 2026, every service hosted by Triplebit will be behind two identically configured Caddy reverse proxies per datacenter, which share TLS certificates. In Minneapolis, 23.188.56.113 and 23.188.56.114. This will allow us to enable Encrypted Client Hello (ECH) in a future patch.</p>
+<p>Finally, we check our configuration: caddy validate --config /etc/caddy/Caddyfile and restart: systemctl restart caddy.</p>
+<p>We can test our configurations with the following webserver-test.sh script:.</p>
+<p>When running domain=example.com bash webserver-test.sh (for example) in a terminal, before our changes were applied we would generally see "CONNECTION ESTABLISHED" under four of the five keys, with SecP384r1MLKEM1024 failing to connect.</p>
+<p>After the change is applied we will see the connection now establishes with SecP384r1MLKEM1024, and we will no longer see "CONNECTION ESTABLISHED" underneath X25519 and P-256.</p>
+<p id="sec-end-42719">According to recent reports, to my knowledge, there are no browsers which support X25519 but do not support P-384, so this change should not introduce compatibility complications. For performance reasons, browsers will typically prefer X25519 to P-384 when both are offered, so disabling X25519 explicitly will therefore improve security.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.triplebit.org/blog/pqc-2026-caddy/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="khloe-kardashian-wont-let-f-losers-get-in-the-way-of-raising-kids-47564.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47564. Khloe Kardashian Won’t Let ‘F****** Losers’ Get in the Way of Raising Kids
+        </a>
+        
+        <a href="latest-update-kim-kardashian-wasnt-amused-by-kourtneys-son-using--47558.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47558. Latest Update: Kim Kardashian Wasn’t Amused by Kourtney’s Son Using $30K Blankets for This
+        </a>
+        
+        <a href="industry-news-lets-be-smart-successfully-managing-animal-rights-t-47449.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47449. Industry News: Let’s Be SMART – Successfully Managing Animal Rights Today
+        </a>
+        
+        <a href="breaking-this-diy-coffee-station-can-be-built-using-only-scrap-wo-47250.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47250. Breaking: This DIY Coffee Station Can Be Built Using Only Scrap Wood
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
