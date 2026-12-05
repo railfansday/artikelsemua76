@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Asset Generation: AI for Game Development #3</title>
+    <meta name="description" content="Sources indicate that welcome to AI for Game Development! In this series, we'll be using AI tools to create a fully functional farming game in just 5 days.">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/3d-asset-generation-ai-for-game-development-3-51223.html">
+    <meta property="og:title" content="3D Asset Generation: AI for Game Development #3">
+    <meta property="og:description" content="Sources indicate that welcome to AI for Game Development! In this series, we'll be using AI tools to create a fully functional farming game in just 5 days.">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/124_ml-for-games/thumbnail3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/3d-asset-generation-ai-for-game-development-3-51223.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "3D Asset Generation: AI for Game Development #3", "image": ["https://huggingface.co/blog/assets/124_ml-for-games/thumbnail3.png"], "datePublished": "2023-01-20T00:00:00", "dateModified": "2026-12-05T20:03:41.468943", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/3d-asset-generation-ai-for-game-development-3-51223.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>3D Asset Generation: AI for Game Development #3</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 20 Jan 2023 &bull; ⏱️ 3 min read (671 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that welcome to AI for Game Development!</li><li style='margin-bottom:6px;'>Otherwise, if you want the technical details, keep reading!</li><li style='margin-bottom:6px;'>According to recent reports, note: This tutorial is intended for readers who are familiar with Unity development and C#.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-51223"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-51223"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-51223"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="3D Asset Generation: AI for Game Development #3" loading="lazy" src="https://huggingface.co/blog/assets/124_ml-for-games/thumbnail3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-51223">Sources indicate that welcome to AI for Game Development! In this series, we'll be using AI tools to create a fully functional farming game in just 5 days. By the end of this series, you will have learned how you can incorporate a variety of AI tools into your game development workflow. I will show you how you can use AI tools for:.</p>
+<p>Want the quick video version? You can watch it here. Otherwise, if you want the technical details, keep reading!</p>
+<p>According to recent reports, note: This tutorial is intended for readers who are familiar with Unity development and C#. If you're new to these technologies, check out the Unity for Beginners series before continuing.</p>
+<p>According to recent reports, in Part 2 of this tutorial series, we used AI for Game Design. More specifically, we used ChatGPT to brainstorm the design for our game.</p>
+<p>According to recent reports, in this part, we'll talk about how you can use AI to generate 3D Assets. The short answer is: you can't. That's because text-to-3D isn't at the point it can be practically applied to game development, yet. However, that's changing very swiftly. Keep reading to learn about The Current State of Text-to-3D, Why It Isn't Useful (yet), and The Future of Text-to-3D.</p>
+<p>As discussed in Part 1, text-to-image tools such as Stable Diffusion are incredibly useful in the game development workflow. However, what about text-to-3D, or generating 3D models from text descriptions? There have been many very recent developments in this area:.</p>
+<p>Many of these approaches, excluding CLIPMatrix and CLIP-Mesh-SMPLX, are based on view synthesis, or generating novel views of a subject, as opposed to conventional 3D rendering. This is the idea behind NeRFs or Neural Radiance Fields, which use neural networks for view synthesis.</p>
+<p>According to recent reports, what does all of this mean if you're a game developer? At the moment, nothing. This technology hasn't reached the point that it's useful in game development yet. Let's talk about why.</p>
+<p id="sec-mid-51223">Note: This section is intended for readers who are familiar with conventional 3D rendering techniques, such as meshes, UV mapping and photogrammetry.</p>
+<p>It has been revealed that while view synthesis is impressive, the world of 3D runs on meshes, which are not the same as NeRFs. There is, however, ongoing work on converting NeRFs to meshes. In practice, this is reminiscient of photogrammetry, where multiple photos of real-world objects are combined to author 3D assets.</p>
+<p>The practical use of assets generated using the text-to-NeRF-to-mesh pipeline is limited in a similar way to assets produced using photogrammetry. That is, the resulting mesh is not immediately game-ready, and requires significant work and expertise to become a game-ready asset. In this sense, NeRF-to-mesh may be a useful tool as-is, but doesn't yet reach the transformative potential of text-to-3D.</p>
+<p>Since NeRF-to-mesh, like photogrammetry, is at the moment most suited to creating ultra-high-fidelity assets with significant manual post-processing, it doesn't really make sense for creating a farming game in 5 days. In which case, I decided to just use cubes of different colors to represent the crops in the game.</p>
+<p>In a recent development, things are changing rapidly in this area, though, and there may be a viable solution in the near future. Next, I'll talk about some of the directions text-to-3D may be going.</p>
+<p>It has been revealed that while text-to-3D has come a long way recently, there is still a significant gap between where we are now and what could have an impact along the lines of text-to-image. I can only speculate on how this gap will be closed. There are two possible directions that are most apparent:.</p>
+<p>Of course, only time will tell. If you want to keep up with advancements as they come, feel free to follow me on Twitter. If there are new developments I've missed, feel free to reach out!</p>
+<p>Click here to read Part 4, where we use AI for 2D Assets.</p>
+<p id="sec-end-51223">Thanks to Poli @multimodalart for providing info on the latest open source text-to-3D.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/ml-for-games-3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-2d-asset-generation-ai-for-game-development-4-51219.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51219. Tech Report: 2D Asset Generation: AI for Game Development #4
+        </a>
+        
+        <a href="breaking-ai-for-game-development-creating-a-farming-game-in-5-day-51229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51229. Breaking: AI for Game Development: Creating a Farming Game in 5 Days. Part 1
+        </a>
+        
+        <a href="ai-for-game-development-creating-a-farming-game-in-5-days-part-2-51227.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51227. AI for Game Development: Creating a Farming Game in 5 Days. Part 2
+        </a>
+        
+        <a href="generating-stories-ai-for-game-development-5-51214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51214. Generating Stories: AI for Game Development #5
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

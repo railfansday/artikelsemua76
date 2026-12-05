@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-shot image-to-text generation with BLIP-2</title>
+    <meta name="description" content="This guide introduces BLIP-2 from Salesforce Research that enables a suite of state-of-the-art visual-language models that are now available in 🤗 Transform">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/zero-shot-image-to-text-generation-with-blip-2-51210.html">
+    <meta property="og:title" content="Zero-shot image-to-text generation with BLIP-2">
+    <meta property="og:description" content="This guide introduces BLIP-2 from Salesforce Research that enables a suite of state-of-the-art visual-language models that are now available in 🤗 Transform">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/blip-2/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/zero-shot-image-to-text-generation-with-blip-2-51210.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Zero-shot image-to-text generation with BLIP-2", "image": ["https://huggingface.co/blog/assets/blip-2/thumbnail.png"], "datePublished": "2023-02-15T00:00:00", "dateModified": "2026-12-05T20:03:38.688360", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/zero-shot-image-to-text-generation-with-blip-2-51210.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Zero-shot image-to-text generation with BLIP-2</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 15 Feb 2023 &bull; ⏱️ 5 min read (1073 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This guide introduces BLIP-2 from Salesforce Research 
+that enables a suite of state-of-the-art visual-language models that are now available in 🤗 Transformers.</li><li style='margin-bottom:6px;'>Recent years have seen rapid advancements in computer vision and natural language processing.</li><li style='margin-bottom:6px;'>Modern computer vision and natural language models have become more capable; however, they have also significantly 
+grown in size compared to their predecessors.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-51210"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-51210"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-51210"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Zero-shot image-to-text generation with BLIP-2" loading="lazy" src="https://huggingface.co/blog/assets/blip-2/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-51210">This guide introduces BLIP-2 from Salesforce Research 
+that enables a suite of state-of-the-art visual-language models that are now available in 🤗 Transformers. We'll show you how to use it for image captioning, prompted image captioning, visual question-answering, and chat-based prompting.</p>
+<p>Recent years have seen rapid advancements in computer vision and natural language processing. Still, many real-world 
+problems are inherently multimodal - they involve several distinct forms of data, such as images and text. Visual-language models face the challenge of combining modalities so that they can open the door to a wide range of 
+applications. Some of the image-to-text tasks that visual language models can tackle include image captioning, image-text 
+retrieval, and visual question answering. Image captioning can aid the visually impaired, create useful product descriptions, 
+identify inappropriate content beyond text, and more. Image-text retrieval can be applied in multimodal search, as well 
+as in applications such as autonomous driving. Visual question-answering can aid in education, enable multimodal chatbots, 
+and assist in various domain-specific information retrieval applications.</p>
+<p>Modern computer vision and natural language models have become more capable; however, they have also significantly 
+grown in size compared to their predecessors. While pre-training a single-modality model is resource-consuming and expensive, 
+the cost of end-to-end vision-and-language pre-training has become increasingly prohibitive. BLIP-2 tackles this challenge by introducing a fresh visual-language pre-training paradigm that can potentially leverage 
+any combination of pre-trained vision encoder and LLM without having to pre-train the whole architecture end to end. This enables achieving state-of-the-art results on multiple visual-language tasks while significantly reducing the number 
+of trainable parameters and pre-training costs. Moreover, this approach paves the way for a multimodal ChatGPT-like model.</p>
+<p>It has been revealed that BLIP-2 bridges the modality gap between vision and language models by adding a lightweight Querying Transformer (Q-Former) 
+between an off-the-shelf frozen pre-trained image encoder and a frozen large language model. Q-Former is the only 
+trainable part of BLIP-2; both the image encoder and language model remain frozen.</p>
+<p>Q-Former is a transformer model that consists of two submodules that share the same self-attention layers:.</p>
+<p>It has been revealed that the image transformer extracts a fixed number of output features from the image encoder, independent of input image resolution, 
+and receives learnable query embeddings as input. The queries can additionally interact with the text through the same self-attention layers.</p>
+<p>In a recent development, Q-Former is pre-trained in two stages. In the first stage, the image encoder is frozen, and Q-Former is trained with three losses:.</p>
+<p>In the second pre-training stage, the query embeddings now have the relevant visual information to the text as it has 
+passed through an information bottleneck. These embeddings are now used as a visual prefix to the input to the LLM. This 
+pre-training phase effectively involves an image-ground text generation task using the causal LM loss.</p>
+<p>As a visual encoder, BLIP-2 uses ViT, and for an LLM, the paper authors used OPT and Flan T5 models. You can find 
+pre-trained checkpoints for both OPT and Flan T5 on Hugging Face Hub. However, as mentioned before, the introduced pre-training approach allows combining any visual backbone with any LLM.</p>
+<p>Industry observers note that using Hugging Face Transformers, you can easily download and run a pre-trained BLIP-2 model on your images. Make sure to use a GPU environment with high RAM if you'd like to follow along with the examples in this blog post.</p>
+<p>According to recent reports, let's start by installing Transformers. As this model has been added to Transformers very recently, we need to install Transformers from the source:.</p>
+<p>Next, we'll need an input image. Every week The New Yorker runs a cartoon captioning contest 
+among its readers, so let's take one of these cartoons to put BLIP-2 to the test.</p>
+<p id="sec-mid-51210">We have an input image. Now we need a pre-trained BLIP-2 model and corresponding preprocessor to prepare the inputs. You 
+can find the list of all available pre-trained checkpoints on Hugging Face Hub. Here, we'll load a BLIP-2 checkpoint that leverages the pre-trained OPT model by Meta AI, which has 2.7 billion parameters.</p>
+<p>It has been revealed that notice that BLIP-2 is a rare case where you cannot load the model with Auto API (e.g. AutoModelForXXX), and you need to 
+explicitly use Blip2ForConditionalGeneration. However, you can use AutoProcessor to fetch the appropriate processor 
+class - Blip2Processor in this case.</p>
+<p>Let's use GPU to make text generation faster:.</p>
+<p>Industry observers note that let's find out if BLIP-2 can caption a New Yorker cartoon in a zero-shot manner. To caption an image, we do not have to 
+provide any text prompt to the model, only the preprocessed input image. Without any text prompt, the model will start 
+generating text from the BOS (beginning-of-sequence) token thus creating a caption.</p>
+<p>This is an impressively accurate description for a model that wasn't trained on Upcoming Yorker style cartoons!</p>
+<p>We can extend image captioning by providing a text prompt, which the model will continue given the image.</p>
+<p>For visual question answering the prompt has to follow a specific format: 
+"Question: {} Answer:".</p>
+<p>Recent findings suggest that finally, we can create a ChatGPT-like interface by concatenating each generated response to the conversation. We prompt 
+the model with some text (like "What is a dinosaur holding?"), the model generates an answer for it "a torch"), which we 
+can concatenate to the conversation. Then we do it again, building up the context. However, make sure that the context does not exceed 512 tokens, as this is the context length of the language models used by BLIP-2 (OPT and T5).</p>
+<p>It has been revealed that BLIP-2 is a zero-shot visual-language model that can be used for multiple image-to-text tasks with image and image and 
+text prompts. It is an effective and efficient approach that can be applied to image understanding in numerous scenarios, 
+especially when examples are scarce.</p>
+<p>The model bridges the gap between vision and natural language modalities by adding a transformer between pre-trained models. The new pre-training paradigm allows this model to keep up with the advances in both individual modalities.</p>
+<p>If you'd like to learn how to fine-tune BLIP-2 models for various vision-language tasks, check out LAVIS library by Salesforce 
+that offers comprehensive support for model training.</p>
+<p>To see BLIP-2 in action, try its demo on Hugging Face Spaces.</p>
+<p id="sec-end-51210">Many thanks to the Salesforce Research team for working on BLIP-2, Niels Rogge for adding BLIP-2 to 🤗 Transformers, and 
+to Omar Sanseviero for reviewing this blog post.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/blip-2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="zero-shot-image-segmentation-with-clipseg-51231.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51231. Zero-shot image segmentation with CLIPSeg
+        </a>
+        
+        <a href="tech-report-welcome-amused-efficient-text-to-image-generation-51075.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51075. Tech Report: Welcome aMUSEd: Efficient Text-to-Image Generation
+        </a>
+        
+        <a href="industry-news-open-preference-dataset-for-text-to-image-generatio-50887.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50887. Industry News: Open Preference Dataset for Text-to-Image Generation by the 🤗 Community
+        </a>
+        
+        <a href="how-to-generate-text-using-different-decoding-methods-for-languag-51393.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51393. How to generate text: using different decoding methods for language generation with Transformers
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

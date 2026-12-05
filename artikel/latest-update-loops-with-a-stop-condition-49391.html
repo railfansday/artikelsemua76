@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Loops with a stop condition</title>
+    <meta name="description" content="According to recent reports, an agent is very good at continuing and much less good at knowing when it's finished. The fix isn't a smarter agent. It's a un">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/latest-update-loops-with-a-stop-condition-49391.html">
+    <meta property="og:title" content="Latest Update: Loops with a stop condition">
+    <meta property="og:description" content="According to recent reports, an agent is very good at continuing and much less good at knowing when it's finished. The fix isn't a smarter agent. It's a un">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8tqvvhs386x9ppc9e6kp.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/latest-update-loops-with-a-stop-condition-49391.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Loops with a stop condition", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8tqvvhs386x9ppc9e6kp.png"], "datePublished": "2026-12-05T19:55:35", "dateModified": "2026-12-05T20:01:51.258645", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/latest-update-loops-with-a-stop-condition-49391.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Loops with a stop condition</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (952 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, an agent is very good at continuing and much less good at knowing when it's finished.</li><li style='margin-bottom:6px;'>The last post split the system around a coding agent into four parts: context, loops, evidence and procedure.</li><li style='margin-bottom:6px;'>Watch enough agent sessions and the failures sort into two piles.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-49391"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-49391"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-49391"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: Loops with a stop condition" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8tqvvhs386x9ppc9e6kp.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-49391">According to recent reports, an agent is very good at continuing and much less good at knowing when it's finished. The fix isn't a smarter agent. It's a unit of work that carries its own goal, its own check and its own reason to stop.</p>
+<p>The last post split the system around a coding agent into four parts: context, loops, evidence and procedure. This one is about the second part, and the most practical one: how to hand an agent work it can finish.</p>
+<p>Watch enough agent sessions and the failures sort into two piles.</p>
+<p>Sources indicate that it stops too early. The agent makes the change, runs the one test it thinks is relevant, sees it pass and reports success. The other test file it didn't think of is red. The feature works on the page it looked at and not on the one next to it. From the agent's side nothing went wrong: it had no way to know there was more.</p>
+<p>It doesn't stop. The agent fixes the bug, then tidies the function, then renames a variable in three other files, then improves an error message nobody asked about. Each step is reasonable. Together they turn a five-line fix into a forty-file diff that's hard to review and harder to ship.</p>
+<p>According to recent reports, both failures have the same cause. The agent was given a task (a description of what to do) and no stop condition (a description of when it's done). So it guessed. Sometimes the guess is early, sometimes late, and it's rarely right on.</p>
+<p>A task becomes a loop when it carries three things:.</p>
+<p>According to recent reports, the goal is written as an end state, not an activity. "Refactor the loader" is an activity: you can do it forever. "The loader reads the folder once per open, not once per redraw" is an end state: it's either true or not.</p>
+<p>It has been revealed that the check is something the agent can run. If the only way to know whether the work is done is for me to look at it, the agent can't close the loop alone and will either stop and ask or, more often, stop and assume.</p>
+<p>The stop condition covers both outcomes. Stopping on success is the obvious half. Stopping on failure is the half people leave out, and it's the one that saves the most time: three honest attempts and a clear report beat thirty minutes of an agent trying variations of the same wrong idea.</p>
+<p>In practice all three parts collapse into a single line on the glitch, which I call the done-when:.</p>
+<p>Done when: the Artifacts tab opens in under a second with 500 files present, the redraw no longer touches disk (covered by a test), and the full suite passes in the worktree.</p>
+<p>That line is the most valuable sentence on the concern. It's short enough to write when the issue is filed, often by voice from a phone. And it's specific enough that an agent can work toward it, test it and stop.</p>
+<p id="sec-mid-49391">One Roof enforces it. Its issue picker marks an issue not ready when it's missing what an agent needs to finish without asking: steps to reproduce, expected against actual, where it was seen, and a done-when. The gap is named on the issue itself, so it gets filled before the session starts rather than discovered halfway through.</p>
+<p>From an idea to a loop an agent can finish.</p>
+<p>lit = this step · tap a box · ← → or Play · Interactive version in the original post.</p>
+<p>A loop isn't defined by its happy path. What the agent does after a red check matters more than what it does after a green one. The rule I've settled on is simple:.</p>
+<p>Sources indicate that the last point is the one that surprises people. A loop that stops with a precise failure report hasn't wasted its time. It has narrowed the problem for whoever picks it up next, person or agent. A loop that keeps going without new information is the only real waste.</p>
+<p>Once you see work as loops, they turn out to nest, and each level has its own check and its own stop.</p>
+<p>Each level is closed by the one above it. An edit loop finishes inside an issue loop. The issue loop finishes when its work lands. Landing finishes when the ship verifies. That nesting is why a busy day of releases doesn't need a round of hand-checking for each one: every level has already proved its own part.</p>
+<p>It has been revealed that the One Roof v0.50 project was cut into rounds, and each round ended in a full release with its own version number (0.5.1, 0.5.2, …). Fix builds inside a round got a fourth number (0.5.1.1); One Roof now uses plain x.y.z versions (2.0.0, 2.0.1). The version claims which loop you're in, and a round isn't over until its release is installed and verified.</p>
+<p>The strongest test of a loop definition is whether it can run with nobody watching. One Roof has a Loops place for exactly that: work that runs on its own, inside fences, and reports back.</p>
+<p>Unattended loops need two extra things that an attended session gets for free:.</p>
+<p>Inside those fences the loops approve their own steps, because asking a question of an empty room only stalls the work. The difference isn't trust in the model. It's whether the loop's fences make a wrong step cheap to undo.</p>
+<p>The next post is about the check itself: what counts as evidence that work is done, and where agent work most often claims more than it did.</p>
+<p id="sec-end-49391">Originally published at https://agentair.ai/blog/loops-with-a-stop-condition.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gaurav_narasimhan/loops-with-a-stop-condition-kfi" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="stop-treating-agents-as-one-off-projects-and-start-running-them-a-51052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51052. Stop treating agents as one-off projects and start running them as a continuous discipline
+        </a>
+        
+        <a href="industry-news-sygra-the-one-stop-framework-for-building-data-for--50672.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50672. Industry News: SyGra: The One-Stop Framework for Building Data for LLMs and SLMs
+        </a>
+        
+        <a href="breaking-arc-raiders-pve-returns-as-a-permanent-map-condition-in--50533.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50533. Breaking: Arc Raiders PvE returns as a permanent map condition in December, after 86% of surveyed players asked for it to stay
+        </a>
+        
+        <a href="star-wars-galactic-racer-is-the-game-i-couldnt-stop-playing-this--50486.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50486. Star Wars: Galactic Racer is the game I couldn’t stop playing this year – how to get it for free
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

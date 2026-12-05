@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploying TensorFlow Vision Models in Hugging Face with TF Serving</title>
+    <meta name="description" content="Recent findings suggest that in the past few months, the Hugging Face team and external contributors added a variety of vision models in TensorFlow to Tran">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/deploying-tensorflow-vision-models-in-hugging-face-with-tf-servin-51288.html">
+    <meta property="og:title" content="Deploying TensorFlow Vision Models in Hugging Face with TF Serving">
+    <meta property="og:description" content="Recent findings suggest that in the past few months, the Hugging Face team and external contributors added a variety of vision models in TensorFlow to Tran">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/90_tf_serving_vision/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/deploying-tensorflow-vision-models-in-hugging-face-with-tf-servin-51288.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Deploying TensorFlow Vision Models in Hugging Face with TF Serving", "image": ["https://huggingface.co/blog/assets/90_tf_serving_vision/thumbnail.png"], "datePublished": "2022-07-25T00:00:00", "dateModified": "2026-12-05T20:03:53.526659", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/deploying-tensorflow-vision-models-in-hugging-face-with-tf-servin-51288.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Deploying TensorFlow Vision Models in Hugging Face with TF Serving</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 25 Jul 2022 &bull; ⏱️ 6 min read (1165 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that in the past few months, the Hugging Face team and external contributors
+added a variety of vision models in TensorFlow to Transformers.</li><li style='margin-bottom:6px;'>It has been revealed that when it comes to deploying TensorFlow models, you have got a variety of
+options.</li><li style='margin-bottom:6px;'>According to recent reports, in this post, you'll see how to deploy a Vision Transformer (ViT) model (for image classification)
+locally using TensorFlow Serving
+(TF Serving).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-51288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-51288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-51288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Deploying TensorFlow Vision Models in Hugging Face with TF Serving" loading="lazy" src="https://huggingface.co/blog/assets/90_tf_serving_vision/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-51288">Recent findings suggest that in the past few months, the Hugging Face team and external contributors
+added a variety of vision models in TensorFlow to Transformers. This
+list is growing comprehensively and already includes state-of-the-art
+pre-trained models like Vision Transformer,
+Masked Autoencoders,
+RegNet,
+ConvNeXt,
+and many others!</p>
+<p>It has been revealed that when it comes to deploying TensorFlow models, you have got a variety of
+options. Depending on your use case, you may want to expose your model
+as an endpoint or package it in an application itself. TensorFlow
+provides tools that cater to each of these different scenarios.</p>
+<p>According to recent reports, in this post, you'll see how to deploy a Vision Transformer (ViT) model (for image classification)
+locally using TensorFlow Serving
+(TF Serving). This will allow developers to expose the model either as a
+REST or gRPC endpoint. Moreover, TF Serving supports many
+deployment-specific features off-the-shelf such as model warmup,
+server-side batching, etc.</p>
+<p>To get the complete working code shown throughout this post, refer to
+the Colab Notebook shown at the beginning.</p>
+<p>In a recent development, all TensorFlow models in 🤗 Transformers have a method named
+save_pretrained(). With it, you can serialize the model weights in
+the h5 format as well as in the standalone SavedModel format. TF Serving needs a model to be present in the SavedModel format. So, let's first
+load a Vision Transformer model and save it:.</p>
+<p>It has been revealed that by default, save_pretrained() will first create a version directory
+inside the path we provide to it. So, the path ultimately becomes:
+{temp_model_dir}/saved_model/{version}.</p>
+<p>We can inspect the serving signature of the SavedModel like so:.</p>
+<p>Industry observers note that as can be noticed the model accepts single 4-d inputs (namely
+pixel_values) which has the following axes: (batch_size, num_channels, height, width). For this model, the acceptable height
+and width are set to 224, and the number of channels is 3. You can verify
+this by inspecting the config argument of the model (model.config). The model yields a 1000-d vector of logits.</p>
+<p>Usually, every ML model has certain preprocessing and postprocessing
+steps. The ViT model is no exception to this. The major preprocessing
+steps include:.</p>
+<p>Scaling the image pixel values to [0, 1] range.</p>
+<p>Normalizing the scaled pixel values to [-1, 1].</p>
+<p>Resizing the image so that it has a spatial resolution of (224, 224).</p>
+<p>You can confirm these by investigating the image processor associated
+with the model:.</p>
+<p>Since this is an image classification model pre-trained on the
+ImageNet-1k dataset, the model
+outputs need to be mapped to the ImageNet-1k classes as the
+post-processing step.</p>
+<p>To reduce the developers' cognitive load and training-serving skew,
+it's often a good idea to ship a model that has most of the
+preprocessing and postprocessing steps in built. Therefore, you should
+serialize the model as a SavedModel such that the above-mentioned
+processing ops get embedded into its computation graph.</p>
+<p>For preprocessing, image normalization is one of the most essential
+components:.</p>
+<p>According to recent reports, you also need to resize the image and transpose it so that it has leading
+channel dimensions since following the standard format of 🤗
+Transformers. The below code snippet reveals all the preprocessing steps:.</p>
+<p>Note on making the model accept string inputs:.</p>
+<p>In a recent development, when dealing with images via REST or gRPC requests the size of the
+request payload can easily spiral up depending on the resolution of the
+images being passed. This is why it is a good practice to compress them
+reliably and then prepare the request payload.</p>
+<p>Recent findings suggest that you're now equipped with the preprocessing operations that you can inject
+into the model's existing computation graph. In this section, you'll also
+inject the post-processing operations into the graph and export the
+model!</p>
+<p>You can first derive the concrete function
+from the model's forward pass method (call()) so the model is nicely compiled
+into a graph. After that, you can apply the following steps in order:.</p>
+<p>Pass the inputs through the preprocessing operations.</p>
+<p>Pass the preprocessing inputs through the derived concrete function.</p>
+<p id="sec-mid-51288">Post-process the outputs and return them in a nicely formatted
+dictionary.</p>
+<p>Now it's time to export the model!</p>
+<p>After exporting, let's inspect the model signatures again:.</p>
+<p>In a recent development, you can notice that the model's signature has now changed. Specifically,
+the input type is now a string and the model returns two things: a
+confidence score and the string label.</p>
+<p>Provided you've already installed TF Serving (covered in the Colab
+Notebook), you're now ready to deploy this model!</p>
+<p>It just takes a single command to do this:.</p>
+<p>From the above command, the important parameters are:.</p>
+<p>In a recent development, rest_api_port denotes the port number that TF Serving will use
+deploying the REST endpoint of your model. By default, TF Serving
+uses the 8500 port for the gRPC endpoint.</p>
+<p>model_name specifies the model name (can be anything) that will
+used for calling the APIs.</p>
+<p>model_base_path denotes the base model path that TF Serving will
+use to load the latest version of the model.</p>
+<p>(The complete list of supported parameters is
+here.).</p>
+<p>And voila! Within minutes, you should be up and running with a deployed
+model having two endpoints - REST and gRPC.</p>
+<p>Industry observers note that recall that you exported the model such that it accepts string inputs
+encoded with the base64 format. So, to craft the
+request payload you can do something like this:.</p>
+<p>TF Serving's request payload format specification for the REST endpoint
+is available here. Within the instances you can pass multiple encoded images. This kind
+of endpoints are meant to be consumed for online prediction scenarios. For inputs having more than a single data point, you would to want to
+enable batching
+to get performance optimization benefits.</p>
+<p>According to recent reports, the REST API is -
+http://localhost:8501/v1/models/vit:predict following the specification from
+here. By default,
+this always picks up the latest version of the model. But if you wanted a
+specific version you can do: http://localhost:8501/v1/models/vit/versions/1:predict.</p>
+<p>It has been revealed that while REST is quite popular in the API world, many applications often
+benefit from gRPC. This post
+does a good job comparing the two ways of deployment. gRPC is usually
+preferred for low-latency, highly scalable, and distributed systems.</p>
+<p>Sources indicate that there are a couple of steps are. First, you need to open a communication
+channel:.</p>
+<p>Then, create the request payload:.</p>
+<p>You can determine the serving_input key programmatically like so:.</p>
+<p>Now, you can get some predictions:.</p>
+<p>You can also fetch the key-values of our interest from the above results like so:.</p>
+<p>Industry observers note that in this post, we learned how to deploy a TensorFlow vision model from
+Transformers with TF Serving. While local deployments are great for
+weekend projects, we would want to be able to scale these deployments to
+serve many customers. In the next series of posts, you'll see how to scale up
+these deployments with Kubernetes and Vertex AI.</p>
+<p>Practical Machine Learning for Computer Vision.</p>
+<p id="sec-end-51288">Faster TensorFlow models in Hugging Face Transformers.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/tf-serving-vision" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="faster-tensorflow-models-in-hugging-face-transformers-51384.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51384. Faster TensorFlow models in Hugging Face Transformers
+        </a>
+        
+        <a href="breaking-deploying-hugging-face-models-with-bentoml-deepfloyd-if--51125.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51125. Breaking: Deploying Hugging Face Models with BentoML: DeepFloyd IF in Action
+        </a>
+        
+        <a href="using-mixing-hugging-face-models-with-gradio-20-51372.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51372. Using & Mixing Hugging Face Models with Gradio 2.0
+        </a>
+        
+        <a href="deploy-hugging-face-models-easily-with-amazon-sagemaker-51369.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51369. Deploy Hugging Face models easily with Amazon SageMaker
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

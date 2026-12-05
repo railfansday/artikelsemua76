@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploying 🤗 ViT on Kubernetes with TF Serving</title>
+    <meta name="description" content="In the previous post, we revealed how to deploy a Vision Transformer (ViT) model from 🤗 Transformers locally with TensorFlow Serving. We covered topics lik">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/deploying-vit-on-kubernetes-with-tf-serving-51280.html">
+    <meta property="og:title" content="Deploying 🤗 ViT on Kubernetes with TF Serving">
+    <meta property="og:description" content="In the previous post, we revealed how to deploy a Vision Transformer (ViT) model from 🤗 Transformers locally with TensorFlow Serving. We covered topics lik">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/94_tf_serving_kubernetes/thumb.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/deploying-vit-on-kubernetes-with-tf-serving-51280.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Deploying 🤗 ViT on Kubernetes with TF Serving", "image": ["https://huggingface.co/blog/assets/94_tf_serving_kubernetes/thumb.png"], "datePublished": "2022-08-11T00:00:00", "dateModified": "2026-12-05T20:03:51.858692", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/deploying-vit-on-kubernetes-with-tf-serving-51280.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Deploying 🤗 ViT on Kubernetes with TF Serving</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 11 Aug 2022 &bull; ⏱️ 11 min read (2291 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In the previous post, we revealed how
+to deploy a Vision Transformer (ViT)
+model from 🤗 Transformers locally with TensorFlow Serving.</li><li style='margin-bottom:6px;'>While local deployments are an excellent head start to building
+something useful, you’d need to perform deployments that can serve many
+users in real-life projects.</li><li style='margin-bottom:6px;'>Recent findings suggest that this post builds on top of the previous post, so, we highly
+recommend reading it first.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-51280"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-51280"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-51280"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Deploying 🤗 ViT on Kubernetes with TF Serving" loading="lazy" src="https://huggingface.co/blog/assets/94_tf_serving_kubernetes/thumb.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-51280">In the previous post, we revealed how
+to deploy a Vision Transformer (ViT)
+model from 🤗 Transformers locally with TensorFlow Serving. We covered
+topics like embedding preprocessing and postprocessing operations within
+the Vision Transformer model, handling gRPC requests, and more!</p>
+<p>While local deployments are an excellent head start to building
+something useful, you’d need to perform deployments that can serve many
+users in real-life projects. In this post, you’ll learn how to scale the
+local deployment from the previous post with Docker and Kubernetes. Therefore, we assume some familiarity with Docker and Kubernetes.</p>
+<p>Recent findings suggest that this post builds on top of the previous post, so, we highly
+recommend reading it first. You can find all the code
+discussed throughout this post in this repository.</p>
+<p>The basic workflow of scaling up a deployment like ours includes the
+following steps:.</p>
+<p>Containerizing the application logic: The application logic
+involves a served model that can handle requests and return
+predictions. For containerization, Docker is the industry-standard
+go-to.</p>
+<p>According to recent reports, deploying the Docker container: You have various options here. The most
+widely used option is deploying the Docker container on a Kubernetes
+cluster. Kubernetes provides numerous deployment-friendly features
+(e.g. autoscaling and security). You can use a solution like
+Minikube to
+manage Kubernetes clusters locally or a serverless solution like
+Elastic Kubernetes Service (EKS).</p>
+<p>You might be wondering why use an explicit setup like this in the age
+of Sagemaker, Vertex AI
+that provides ML deployment-specific features right off the bat. It is fair to think
+about it.</p>
+<p>The above workflow is widely adopted in the industry, and many
+organizations benefit from it. It has already been battle-tested for
+many years. It also lets you have more granular control of your
+deployments while abstracting away the non-trivial bits.</p>
+<p>Recent findings suggest that this post uses Google Kubernetes Engine (GKE)
+to provision and manage a Kubernetes cluster. We assume you already have a
+billing-enabled GCP project if you’re using GKE. Also, note that you’d need to
+configure the gcloud utility for
+performing the deployment on GKE. But the concepts discussed in this post
+equally apply should you decide to use Minikube.</p>
+<p>Note: The code snippets shown in this post can be executed on a Unix terminal
+as long as you have configured the gcloud utility along with Docker and kubectl. More instructions are available in the accompanying repository.</p>
+<p>The serving model can handle raw image inputs as bytes and is capable of preprocessing and
+postprocessing.</p>
+<p>Sources indicate that in this section, you’ll see how to containerize that model using the
+base TensorFlow Serving Image. TensorFlow Serving consumes models
+in the SavedModel format. Recall how you
+obtained such a SavedModel in the previous post. We assume that
+you have the SavedModel compressed in tar.gz format. You can fetch
+it from here
+just in case. Then SavedModel should be placed in the special directory
+structure of //. This is how TensorFlow Serving simultaneously manages multiple deployments of different versioned models.</p>
+<p>According to recent reports, the shell script below places the SavedModel in hf-vit/1 under the
+parent directory models. You'll copy everything inside it when preparing
+the Docker image. There is only one model in this example, but this
+is a more generalizable approach.</p>
+<p>Below, we show how the models directory is structured in our case:.</p>
+<p>The custom TensorFlow Serving image should be built on top of the base one. There are various approaches for this, but you’ll do this by running a Docker container as illustrated in the
+official document. We start by running tensorflow/serving image in background mode, then the entire models directory is copied to the running container
+as below.</p>
+<p>We used the official Docker image of TensorFlow Serving as the base, but
+you can use ones that you have built from source
+as well.</p>
+<p>Note: TensorFlow Serving benefits from hardware optimizations that leverage instruction sets such as
+AVX512. These
+instruction sets can speed up deep learning model inference. So,
+if you know the hardware on which the model will be deployed, it’s often
+beneficial to obtain an optimized build of the TensorFlow Serving image
+and use it throughout.</p>
+<p>According to recent reports, now that the running container has all the required files in the
+appropriate directory structure, we need to create a new Docker image
+that includes these changes. This can be done with the docker commit command below, and you'll have a new Docker image named $NEW_IMAGE. One important thing to note is that you need to set the MODEL_NAME
+environment variable to the model name, which is hf-vit in this
+case. This tells TensorFlow Serving what model to deploy.</p>
+<p>Industry observers note that lastly, you can run the newly built Docker image locally to see if it
+works fine. Below you see the output of the docker run command. Since
+the output is verbose, we trimmed it down to focus on the important
+bits. Also, it is worth noting that it opens up 8500 and 8501
+ports for gRPC and HTTP/REST endpoints, respectively.</p>
+<p>It has been revealed that the final step here is to push the Docker image to an image repository. You'll use Google Container Registry (GCR) for this
+purpose. The following lines of code can do this for you:.</p>
+<p>Since we’re using GCR, you need to prefix the
+Docker image tag (note the other formats too) with gcr.io/ . With the Docker image prepared and pushed to GCR, you can now proceed to deploy it on a
+Kubernetes cluster.</p>
+<p>Deployment on a Kubernetes cluster requires the following:.</p>
+<p>Recent findings suggest that provisioning a Kubernetes cluster, done with Google Kubernetes Engine (GKE) in
+this post. However, you’re welcome to use other platforms and tools
+like EKS or Minikube.</p>
+<p>Connecting to the Kubernetes cluster to perform a deployment.</p>
+<p>Performing deployment with the manifests with a utility tool,
+kubectl.</p>
+<p>Let’s go over each of these steps.</p>
+<p>You can use a shell script like so for this (available
+here):.</p>
+<p>GCP offers a variety of machine types to configure the deployment in a
+way you want. We encourage you to refer to the
+documentation
+to learn more about it.</p>
+<p>Once the cluster is provisioned, you need to connect to it to perform
+the deployment. Since GKE is used here, you also need to authenticate
+yourself. You can use a shell script like so to do both of these:.</p>
+<p>Sources indicate that the gcloud container clusters get-credentials command takes care of
+both connecting to the cluster and authentication. Once this is done,
+you’re ready to write the manifests.</p>
+<p>Sources indicate that kubernetes manifests are written in YAML
+files. While it’s possible to use a single manifest file to perform the
+deployment, creating separate manifest files is often beneficial for
+delegating the separation of concerns. It’s common to use three manifest
+files for achieving this:.</p>
+<p id="sec-mid-51280">deployment.yaml defines the desired state of the Deployment by
+providing the name of the Docker image, additional arguments when
+running the Docker image, the ports to open for external accesses,
+and the limits of resources.</p>
+<p>service.yaml defines connections between external clients and
+inside Pods in the Kubernetes cluster.</p>
+<p>hpa.yaml defines rules to scale up and down the number of Pods
+consisting of the Deployment, such as the percentage of CPU
+utilization.</p>
+<p>According to recent reports, you can find the relevant manifests for this post
+here. Below, we present a pictorial overview of how these manifests are
+consumed.</p>
+<p>Next, we go through the crucial parts of each of these manifests.</p>
+<p>Industry observers note that you can configure the names like tfs-server, tfs-k8s any way you
+want. Under containers, you specify the Docker image URI the
+deployment will use. The current resource utilization gets monitored by
+setting the allowed bounds of the resources for the container. It
+can let Horizontal Pod Autoscaler (discussed later) decide to scale up or down the number of
+containers. requests.cpu is the minimal amount of CPU resources to
+make the container work correctly set by operators. Here 800m means 80%
+of the whole CPU resource. So, HPA monitors the average CPU utilization
+out of the sum of requests.cpu across all Pods to make scaling
+decisions.</p>
+<p>Besides Kubernetes specific configuration, you can specify TensorFlow
+Serving specific options in args.In this case, you have two:.</p>
+<p>In a recent development, tensorflow_inter_op_parallelism, which sets the number of threads
+to run in parallel to execute independent operations. The
+recommended value for this is 2.</p>
+<p>Recent findings suggest that tensorflow_intra_op_parallelism, which sets the number of threads
+to run in parallel to execute individual operations. The recommended
+value is the number of physical cores the deployment CPU has.</p>
+<p>You can learn more about these options (and others) and tips on tuning
+them for deployment from
+here and
+here.</p>
+<p>It has been revealed that we made the service type ‘LoadBalancer’ so the endpoints are
+exposed externally to the Kubernetes cluster. It selects the
+‘tfs-server’ Deployment to make connections with external clients via
+the specified ports. We open two ports of ‘8500’ and ‘8501’ for gRPC and
+HTTP/REST connections respectively.</p>
+<p>HPA stands for Horizontal Pod Autoscaler. It sets criteria
+to decide when to scale the number of Pods in the target Deployment. You
+can learn more about the autoscaling algorithm internally used by
+Kubernetes here.</p>
+<p>In a recent development, here you specify how Kubernetes should handle autoscaling. In
+particular, you define the replica bound within which it should perform
+autoscaling – minReplicas\ and maxReplicas and the target CPU
+utilization. targetCPUUtilizationPercentage is an notable metric
+for autoscaling. The following thread aptly summarizes what it means
+(taken from here):.</p>
+<p>Recent findings suggest that the CPU utilization is the average CPU usage of all Pods in a
+deployment across the last minute divided by the requested CPU of this
+deployment. If the mean of the Pods' CPU utilization is higher than the
+target you defined, your replicas will be adjusted.</p>
+<p>Recall specifying resources in the deployment manifest. By
+specifying the resources, the Kubernetes control plane starts
+monitoring the metrics, so the targetCPUUtilization works. Otherwise, HPA doesn't know the current status of the Deployment.</p>
+<p>Industry observers note that you can experiment and set these to the required numbers based on your
+requirements. Note, however, that autoscaling will be contingent on the
+quota you have available on GCP since GKE internally uses Google Compute Engine
+to manage these resources.</p>
+<p>Once the manifests are ready, you can apply them to the currently
+connected Kubernetes cluster with the 
+kubectl apply
+command.</p>
+<p>It has been revealed that while using kubectl is fine for applying each of the manifests to
+perform the deployment, it can promptly become harder if you have many
+different manifests. This is where a utility like
+Kustomize can be helpful. You simply
+define another specification named kustomization.yaml like so:.</p>
+<p>Then it’s just a one-liner to perform the actual deployment:.</p>
+<p>Sources indicate that complete instructions are available
+here. Once the deployment has been performed, we can retrieve the endpoint IP
+like so:.</p>
+<p>Note down the external IP when it becomes available.</p>
+<p>Recent findings suggest that and that sums up all the steps you need to deploy your model on
+Kubernetes! Kubernetes elegantly provides abstractions for complex bits
+like autoscaling and cluster management while letting you focus on
+the crucial aspects you should care about while deploying a model. These
+include resource utilization, security (we didn’t cover that here),
+performance north stars like latency, etc.</p>
+<p>Given that you got an external IP for the endpoint, you can use the
+following listing to test it:.</p>
+<p>Sources indicate that if you’re interested to know how this deployment would perform if it
+meets more traffic then we recommend you to check this article. Refer to the corresponding repository
+to know more about running load tests with Locust and visualize the results.</p>
+<p>Industry observers note that tensorFlow Serving
+provides
+various options to tailor the deployment based on your application use
+case. Below, we briefly discuss some of them.</p>
+<p>enable_batching enables the batch inference capability that
+collects incoming requests with a certain amount of timing window,
+collates them as a batch, performs a batch inference, and returns the
+results of each request to the appropriate clients. TensorFlow Serving
+provides a rich set of configurable options (such as max_batch_size,
+num_batch_threads) to tailor your deployment needs. You can learn
+more about them
+here. Batching is
+particularly beneficial for applications where you don't need predictions from a model
+instantly. In those cases, you'd typically gather together multiple samples for prediction in batches and
+then send those batches for prediction. Lucky for us, TensorFlow Serving can configure all of these
+automatically when we enable its batching capabilities.</p>
+<p>Industry observers note that enable_model_warmup warms up some of the TensorFlow components
+that are lazily instantiated with dummy input data. This way, you can
+ensure everything is appropriately loaded up and that there will be no
+lags during the actual service time.</p>
+<p>In this post and the associated repository, 
+you learned about deploying the Vision Transformer model
+from 🤗 Transformers on a Kubernetes cluster. If you’re doing this for
+the first time, the steps may appear to be a little daunting, but once
+you get the grasp, they’ll soon become an essential component of your
+toolbox. If you were already familiar with this workflow, we hope this post was still beneficial
+for you.</p>
+<p>We applied the same deployment workflow for an ONNX-optimized version of the same
+Vision Transformer model. For more details, check out this link. ONNX-optimized models are especially beneficial if you're using x86 CPUs for deployment.</p>
+<p>In the next post, we’ll show you how to perform these deployments with
+significantly less code with Vertex AI – more like
+model.deploy(autoscaling_config=...) and boom! We hope you’re just as
+excited as we are.</p>
+<p id="sec-end-51280">Thanks to the ML Developer Relations Program team at Google, which
+provided us with GCP credits for conducting the experiments.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/deploy-tfserving-kubernetes" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="deploying-tensorflow-vision-models-in-hugging-face-with-tf-servin-51288.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51288. Deploying TensorFlow Vision Models in Hugging Face with TF Serving
+        </a>
+        
+        <a href="deploying-vit-on-vertex-ai-51275.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51275. Deploying 🤗 ViT on Vertex AI
+        </a>
+        
+        <a href="fine-tune-vit-for-image-classification-with-transformers-51339.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51339. Fine-Tune ViT for Image Classification with 🤗 Transformers
+        </a>
+        
+        <a href="new-vit-and-align-models-from-kakao-brain-51201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51201. New ViT and ALIGN Models From Kakao Brain
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

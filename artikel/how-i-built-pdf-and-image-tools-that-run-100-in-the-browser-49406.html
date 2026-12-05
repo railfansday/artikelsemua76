@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I Built PDF and Image Tools That Run 100% in the Browser</title>
+    <meta name="description" content="It has been revealed that most &quot;free PDF tools&quot; work the same way: you upload a file, a server processes it, you download the result. That's fine for a men">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/how-i-built-pdf-and-image-tools-that-run-100-in-the-browser-49406.html">
+    <meta property="og:title" content="How I Built PDF and Image Tools That Run 100% in the Browser">
+    <meta property="og:description" content="It has been revealed that most &quot;free PDF tools&quot; work the same way: you upload a file, a server processes it, you download the result. That's fine for a men">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpwv8j5nty8uzkaqn7981.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/how-i-built-pdf-and-image-tools-that-run-100-in-the-browser-49406.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How I Built PDF and Image Tools That Run 100% in the Browser", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpwv8j5nty8uzkaqn7981.png"], "datePublished": "2026-12-05T19:54:15", "dateModified": "2026-12-05T20:01:51.902430", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/how-i-built-pdf-and-image-tools-that-run-100-in-the-browser-49406.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How I Built PDF and Image Tools That Run 100% in the Browser</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 2 min read (374 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that most "free PDF tools" work the same way: you upload a file, a server processes it, you download the result.</li><li style='margin-bottom:6px;'>For FreeAIEdits I wanted the opposite: the file never leaves the user's device.</li><li style='margin-bottom:6px;'>Libraries are loaded lazily from a CDN only when a tool needs them, so the home page stays light.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-49406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-49406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-49406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How I Built PDF and Image Tools That Run 100% in the Browser" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpwv8j5nty8uzkaqn7981.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-49406">It has been revealed that most "free PDF tools" work the same way: you upload a file, a server processes it, you download the result. That's fine for a menu or a flyer, less fine for a passport scan or a salary slip.</p>
+<p>For FreeAIEdits I wanted the opposite: the file never leaves the user's device. Every PDF and image tool runs in the browser. Here's how the main pieces work, and the trade-offs I hit.</p>
+<p>Libraries are loaded lazily from a CDN only when a tool needs them, so the home page stays light.</p>
+<p>With pdf-lib, merging is just copying pages from one document into another:.</p>
+<p>Split, rotate, delete and extract pages are all variations of this.</p>
+<p>According to recent reports, there's no magic "make it smaller" button inside pdf-lib. I ended up with three levels:.</p>
+<p id="sec-mid-49406">This shrinks scanned PDFs dramatically, but the text is no longer selectable, so the UI says that clearly. Being upfront about trade-offs matters more than a fancy progress bar.</p>
+<p>pdf.js gives you text items with positions and font sizes. I group them into lines and paragraphs, then guess headings by comparing a paragraph's font size to the page's body size (roughly: 1.8x and above is H1, 1.45x is H2, anything larger than body is H3). Bullets are detected from leading characters like •, – or ▪. The docx library then writes real Word paragraphs, headings and lists.</p>
+<p>Recent findings suggest that scanned pages have no text layer at all, so those pages are embedded as images and the user is told to run OCR first. It handles normal documents well; heavy multi-column or table layouts still need tidying, and I'd rather say that than pretend otherwise.</p>
+<p>The background remover runs an ONNX segmentation model in the browser via @imgly/background-removal. Two lessons:.</p>
+<p>Forms love rules like "photo must be under 50 KB". Image compression does a small search over JPEG quality (and scale if needed) until the output lands just under the target. A 5.1 MB phone photo comes out around 49.6 KB.</p>
+<p id="sec-end-49406">According to recent reports, if you want to poke at it, everything is free with no sign-up at freeaiedits.com. Happy to answer questions about any of the pieces in the comments.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ali_raza_5b2f989a8f6ee181/how-i-built-pdf-and-image-tools-that-run-100-in-the-browser-35pj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-how-ai-image-to-image-and-image-to-video-tools-work-a-50828.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50828. Tech Report: How AI Image-to-Image and Image-to-Video Tools Work, and How to Build a Reliable Workflow
+        </a>
+        
+        <a href="a-practical-guide-to-browser-developer-tools-for-debugging-and-im-50652.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50652. A Practical Guide to Browser Developer Tools for Debugging and Improving Websites
+        </a>
+        
+        <a href="breaking-meet-the-new-docker-built-to-run-on-trust-49782.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49782. Breaking: Meet the New Docker: Built to Run on Trust
+        </a>
+        
+        <a href="fine-tune-vit-for-image-classification-with-transformers-51339.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51339. Fine-Tune ViT for Image Classification with 🤗 Transformers
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
