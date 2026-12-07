@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingress NGINX to Gateway API: A Practical Migration Guide</title>
+    <meta name="description" content="Originally published on Naveed Ahmed's Engineering Blog. The community ingress-nginx controller retired in March 2026. If your cluster still uses it, you n">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/ingress-nginx-to-gateway-api-a-practical-migration-guide-62308.html">
+    <meta property="og:title" content="Ingress NGINX to Gateway API: A Practical Migration Guide">
+    <meta property="og:description" content="Originally published on Naveed Ahmed's Engineering Blog. The community ingress-nginx controller retired in March 2026. If your cluster still uses it, you n">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk7m7zkuu5ngiyr6ost9f.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/ingress-nginx-to-gateway-api-a-practical-migration-guide-62308.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ingress NGINX to Gateway API: A Practical Migration Guide", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk7m7zkuu5ngiyr6ost9f.png"], "datePublished": "2026-12-07T06:52:21", "dateModified": "2026-12-07T06:55:33.535561", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/ingress-nginx-to-gateway-api-a-practical-migration-guide-62308.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Ingress NGINX to Gateway API: A Practical Migration Guide</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 2 min read (405 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Originally published on Naveed Ahmed's Engineering Blog.</li><li style='margin-bottom:6px;'>The community ingress-nginx controller retired in March 2026.</li><li style='margin-bottom:6px;'>If your cluster still uses it, you need to plan a migration to a maintained implementation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62308"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62308"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62308"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Ingress NGINX to Gateway API: A Practical Migration Guide" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk7m7zkuu5ngiyr6ost9f.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62308">Originally published on Naveed Ahmed's Engineering Blog.</p>
+<p>The community ingress-nginx controller retired in March 2026.</p>
+<p>If your cluster still uses it, you need to plan a migration to a maintained implementation.</p>
+<p>Gateway API is one option, but this isn't a simple search-and-replace exercise.</p>
+<p>Traditional Ingress combines host and path routing in a single resource, with many advanced behaviors supplied through controller-specific annotations.</p>
+<p>Gateway API separates responsibilities.</p>
+<p>You still need a compatible Gateway API controller.</p>
+<p>Installing CRDs alone doesn't create a working data plane.</p>
+<p>Start with a read-only inventory:.</p>
+<p>Save existing Ingress definitions:.</p>
+<p>The annotation inventory matters because it's where many migrations become complicated.</p>
+<p>Pay special attention to rewrites, regex paths, authentication, rate limits, custom snippets and timeouts.</p>
+<p>The Kubernetes community provides a migration assistant called ingress2gateway.</p>
+<p>For the documented 1.0 release:.</p>
+<p>Generate candidate resources from a saved file:.</p>
+<p>Inspect every warning and review the resulting YAML.</p>
+<p>The conversion tool can translate supported features, but it cannot promise behavioral equivalence for every NGINX configuration.</p>
+<p>A basic route might look like this:.</p>
+<p>For this route to attach, the Gateway listener must allow HTTPRoutes from the shop namespace.</p>
+<p id="sec-mid-62308">The referenced Service must also be present.</p>
+<p>Before applying anything in production, verify that the selected controller supports the required Gateway API resources and features.</p>
+<p>In a compatible staging environment:.</p>
+<p>After deploying approved resources to staging, inspect:.</p>
+<p>Look at Accepted, ResolvedRefs, and relevant Gateway listener conditions.</p>
+<p>A route existing in Kubernetes doesn't necessarily mean the controller has programmed it.</p>
+<p>Ingress TLS definitions do not automatically translate into equivalent working certificates.</p>
+<p>A certificate stored in another namespace may require a ReferenceGrant issued in that Secret's namespace.</p>
+<p>Keep the old Ingress path running while validating the newly introduced Gateway endpoint.</p>
+<p>You can test a hostname against a newly introduced Gateway address before changing DNS:.</p>
+<p>Replace the example address with the actual Gateway address.</p>
+<p>The --resolve flag directs the request to the selected IP while preserving hostname-based TLS and routing behavior.</p>
+<p>After validation, migrate one hostname at a time.</p>
+<p>Monitor error rates, latency, redirects, backend health and application logs.</p>
+<p>Keep the old path available for rollback, accounting for DNS caches and connection lifetimes.</p>
+<p>My full article covers controller selection, detailed annotation mapping, cert-manager, ReferenceGrants, weighted backend routing, TLS validation, DNS cutover and troubleshooting.</p>
+<p>Read Kubernetes Gateway API Migration Guide.</p>
+<p>Which ingress-nginx annotation has been hardest for your team to replace?</p>
+<p id="sec-end-62308">Written by Naveed Ahmed — DevOps &amp; Platform Engineering.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/naveedkumbhar/ingress-nginx-to-gateway-api-a-practical-migration-guide-1jf" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="practical-3d-asset-generation-a-step-by-step-guide-64049.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #64049. Practical 3D Asset Generation: A Step-by-Step Guide
+        </a>
+        
+        <a href="breaking-how-to-test-android-apps-on-windows-a-practical-guide-to-63683.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #63683. Breaking: How to Test Android Apps on Windows: A Practical Guide to Emulators and APK Testing
+        </a>
+        
+        <a href="working-with-eps-files-today-a-practical-guide-for-designers-and--63655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #63655. Working With EPS Files Today: A Practical Guide for Designers and Developers
+        </a>
+        
+        <a href="a-practical-guide-to-browser-developer-tools-for-debugging-and-im-63606.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #63606. A Practical Guide to Browser Developer Tools for Debugging and Improving Websites
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build a Broken Link Checker for Any Website with Node.js</title>
+    <meta name="description" content="Industry observers note that broken links are one of those problems nobody notices until a client emails a screenshot of a 404 page. They creep in after a ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/build-a-broken-link-checker-for-any-website-with-nodejs-62297.html">
+    <meta property="og:title" content="Build a Broken Link Checker for Any Website with Node.js">
+    <meta property="og:description" content="Industry observers note that broken links are one of those problems nobody notices until a client emails a screenshot of a 404 page. They creep in after a ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwgkr8tejb3w9171xqm67.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/build-a-broken-link-checker-for-any-website-with-nodejs-62297.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Build a Broken Link Checker for Any Website with Node.js", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwgkr8tejb3w9171xqm67.png"], "datePublished": "2026-12-07T06:52:23", "dateModified": "2026-12-07T06:55:33.251360", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/build-a-broken-link-checker-for-any-website-with-nodejs-62297.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Build a Broken Link Checker for Any Website with Node.js</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 5 min read (941 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that broken links are one of those problems nobody notices until a client emails a screenshot of a 404 page.</li><li style='margin-bottom:6px;'>You can pay for a crawler, but a basic broken link checker is a nice weekend sized project in Node.js.</li><li style='margin-bottom:6px;'>Everything here uses Node 18 or newer, which ships with a global fetch, plus one dependency for HTML parsing.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Build a Broken Link Checker for Any Website with Node.js" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwgkr8tejb3w9171xqm67.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62297">Industry observers note that broken links are one of those problems nobody notices until a client emails a screenshot of a 404 page. They creep in after a redesign, after a blog post gets renamed, or when a partner site quietly disappears. For small business sites the cost is real: a visitor who hits a dead end on a service page usually does not go looking for another route, and search engines waste crawl time on URLs that lead nowhere.</p>
+<p>You can pay for a crawler, but a basic broken link checker is a nice weekend sized project in Node.js. In this post we will build one that:.</p>
+<p>Everything here uses Node 18 or newer, which ships with a global fetch, plus one dependency for HTML parsing.</p>
+<p>Add "type": "module" to your package.json so we can use ES module imports, then create check.js.</p>
+<p>Recent findings suggest that why cheerio instead of a regex? HTML in the wild is messy. Attributes can use single quotes, double quotes or no quotes at all, and links can sit inside comments or script tags. A real parser saves you from a long list of edge cases.</p>
+<p>Sources indicate that most of the bugs in a crawler come from treating the same page as two different URLs. /services, /services/ and /services#pricing usually point at the same document. We will normalize every URL before we store it.</p>
+<p>Passing base into the URL constructor resolves relative links like ../contact correctly. Anything that is not http or https, such as mailto:, tel: or javascript: links, returns null and gets skipped. Those are worth checking by hand, but they cannot be tested with an HTTP request.</p>
+<p>It has been revealed that images and stylesheets matter more than people think. A missing hero image or a 404 on a CSS file can make a page look broken even when every anchor works.</p>
+<p>In a recent development, for external links we only care about the status code, so we try a HEAD request first. Some servers do not support HEAD properly and return 405 or even 404, so we fall back to GET when that happens.</p>
+<p>Using redirect: "manual" lets us record every hop instead of letting fetch follow them silently. A link that goes through two or three redirects still works for visitors, but internal links should point straight at the final URL. Each hop adds latency and, on larger sites, wastes crawl budget.</p>
+<p>AbortSignal.timeout keeps one slow server from stalling the whole run.</p>
+<p>Firing hundreds of requests at once is rude to the servers you are checking and can get your IP rate limited. A tiny pool keeps things polite without another dependency.</p>
+<p id="sec-mid-62297">Five to ten concurrent requests is a reasonable default for a small site.</p>
+<p>Recent findings suggest that now we tie it together. We crawl pages on the starting domain, but we only check external links, never crawl them.</p>
+<p>The linkSources map is the most useful part of the report. Knowing that /old-pricing is broken is only half the story. You need to know which pages still link to it so you can fix them.</p>
+<p>Setting a non zero exit code when broken links exist means you can drop this into CI and fail a build when a deploy introduces dead links.</p>
+<p>Sources indicate that false positives from bot protection. Some large sites return 403 or 999 to anything that does not look like a browser. Treat 403s on external domains as "check manually" rather than "definitely broken." You can keep an allowlist of domains that always block automated requests.</p>
+<p>Soft 404s. Some sites return a 200 status with a "page not found" message in the body. A status code check will never catch these. If you care, you can fetch the body for internal pages and look for the title of your own 404 template.</p>
+<p>It has been revealed that javaScript rendered links. If a site builds its navigation entirely on the client, the raw HTML may contain almost no links. For most server rendered or statically generated sites, including typical Next.js App Router builds, links are in the initial HTML and this approach works well. For heavily client rendered apps you would need a headless browser.</p>
+<p>Recent findings suggest that rate limits. If you see a wave of 429 responses, lower the pool size and add a small delay between requests to the same host.</p>
+<p>Recent findings suggest that query strings. We keep query strings because they can change the response. On sites that append tracking parameters everywhere, you may want to strip known ones like utm_source in normalize to avoid checking the same page dozens of times.</p>
+<p>A few upgrades that make this genuinely useful for client work:.</p>
+<p>It has been revealed that broken links are just one item on a longer list. If you are auditing a small business site, it helps to pair this with checks for HTTPS, titles, meta descriptions, canonical tags and page speed. We keep a running technical SEO checklist for small business websites that covers the rest. If you just want a quick look at a site without running any code, there are free browser based website checker tools you can point at any URL.</p>
+<p id="sec-end-62297">And if you are building the site itself, fixing links at the source is easier than finding them later. In a framework like Next.js you can centralize route constants, add redirects in config during migrations and run a checker like this one in CI before every deploy. That is the workflow we use on our own Next.js development projects, and it catches most problems before a visitor ever sees them.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/codehunterz/build-a-broken-link-checker-for-any-website-with-nodejs-38c2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="find-orphan-pages-and-buried-content-build-an-internal-link-graph-63823.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #63823. Find Orphan Pages and Buried Content: Build an Internal Link Graph for Your Site
+        </a>
+        
+        <a href="latest-update-marvels-iron-man-might-be-planning-to-rear-its-head-63546.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #63546. Latest Update: Marvel's Iron Man might be planning to rear its head at The Game Awards, if EA Motive's updated website is any indication
+        </a>
+        
+        <a href="build-a-pdf-chatbot-for-your-website-with-gradio-and-hugging-face-62540.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62540. Build a PDF Chatbot for Your Website with Gradio and Hugging Face ZeroGPU
+        </a>
+        
+        <a href="industry-news-perceiver-io-a-scalable-fully-attentional-model-tha-64267.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #64267. Industry News: Perceiver IO: a scalable, fully-attentional model that works on any modality
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
