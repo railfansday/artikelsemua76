@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolving a license schema without breaking old clients</title>
+    <meta name="description" content="It has been revealed that here is a problem that has no deploy button. You ship a licensing SDK, a customer embeds it in a desktop product, and two years l">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/evolving-a-license-schema-without-breaking-old-clients-75275.html">
+    <meta property="og:title" content="Evolving a license schema without breaking old clients">
+    <meta property="og:description" content="It has been revealed that here is a problem that has no deploy button. You ship a licensing SDK, a customer embeds it in a desktop product, and two years l">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1nn0b0jk6gnc1vm59k13.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/evolving-a-license-schema-without-breaking-old-clients-75275.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Evolving a license schema without breaking old clients", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1nn0b0jk6gnc1vm59k13.png"], "datePublished": "2026-12-09T20:09:26", "dateModified": "2026-12-09T20:12:38.465003", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/evolving-a-license-schema-without-breaking-old-clients-75275.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Evolving a license schema without breaking old clients</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 8 min read (1574 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that here is a problem that has no deploy button.</li><li style='margin-bottom:6px;'>This is the schema-evolution problem, and in a signed, offline-capable license it is sharper than in a normal API, because you lose both escape hatches at once: you cannot renegotiate with the client, and you cannot rewrite the document.</li><li style='margin-bottom:6px;'>A Keyright license is a set of entitlement claims — which product, which tier, which features, how many seats, until when — wrapped in a signature that proves they came from you.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-75275"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-75275"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-75275"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Evolving a license schema without breaking old clients" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1nn0b0jk6gnc1vm59k13.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-75275">It has been revealed that here is a problem that has no deploy button. You ship a licensing SDK, a customer embeds it in a desktop product, and two years later that product is still running — verifying licenses offline, on a machine you will never touch, against a schema you designed before you knew what you would need. Then your business changes. You add a new entitlement, retire one that no longer maps to anything you sell, and change the shape of a third. The licenses are signed, so you cannot edit them in place. The clients are in the field, so you cannot upgrade them on your schedule. Whatever you change has to be readable by code that was written before the change existed.</p>
+<p>This is the schema-evolution problem, and in a signed, offline-capable license it is sharper than in a normal API, because you lose both escape hatches at once: you cannot renegotiate with the client, and you cannot rewrite the document.</p>
+<p>A Keyright license is a set of entitlement claims — which product, which tier, which features, how many seats, until when — wrapped in a signature that proves they came from you. Over time the set of claims is not static; it grows and shifts as the product does. The question this post answers is: what evolution rules keep a growing claim set readable by every SDK version still in the field, in both directions?</p>
+<p>Sources indicate that "Both directions" is the whole difficulty. An old client must tolerate a upcoming license that carries claims written after the client was built. A new client must behave safely against an old license minted before a claim it now expects even existed. Get the rules right and you never need a flag day. Get them wrong and the first new claim you add breaks every client that has not upgraded — which, offline, is most of them.</p>
+<p>Industry observers note that every license carries a schema version, and it lives inside the signed payload, not beside it. If the version were an outer, unsigned field, an attacker could rewrite it to make a client misinterpret the claims. Signed, it is a trustworthy statement of "this license was minted against schema vN", which is exactly the fact a client needs to reason about what it might and might not contain.</p>
+<p>In a recent development, two choices in that model carry the whole design. First, Claims is an open list of key/kind/value triples, not a fixed set of named C# properties. A reader deserializing a claim it has no property for does not throw; it keeps the triple. Second, every claim declares its own Kind, and the Kind is signed alongside the key and value. That Kind is what lets an old client make the right default decision about a claim it has never heard of — which is rule two.</p>
+<p>In a recent development, the instinct, when a verifier meets a claim it does not recognize, is to pick one global policy: either ignore everything unknown (default-ignore) or reject anything unknown (default-deny). Both are wrong, because they answer the question at the wrong level. Whether an unknown claim is safe to ignore depends entirely on what the claim does.</p>
+<p>Sources indicate that an informational claim — a licensee display name, a support tier label, a provisioning note — changes nothing about what the client is allowed to do. An old SDK that ignores it loses a cosmetic detail and nothing else. These must default-ignore: the reader keeps the raw value, exposes it to anyone who asks by key, and otherwise moves on.</p>
+<p>A feature gate is the opposite. It is the claim that unlocks a capability. If a newer issuer adds a gate for a feature the old SDK knows nothing about, and the old SDK ignores unknown claims, then the old SDK has just made a decision about a capability it cannot evaluate — and the only safe decision about a gate you cannot evaluate is not granted. Feature gates must default-deny, i.e. fail closed.</p>
+<p>An unknown claim's signed Kind decides its default: informational claims are kept and ignored; feature gates the client cannot evaluate are treated as not granted.</p>
+<p>Because Kind is itself part of the signed payload, a newer issuer labels the claim once and every older SDK — even ones built before this specific gate existed — routes it correctly. The old client does not need to know what export-to-parquet means to know that it is a gate and therefore closed until a build that understands it arrives.</p>
+<p id="sec-mid-75275">According to recent reports, the reader never deserializes into a closed set of properties. It parses the open claim list and holds unknowns as raw, signature-covered values:.</p>
+<p>Notice what is not here: there is no branch that throws on an unrecognized key, and no branch that rejects the license because SchemaVersion is higher than the SDK was built for. A higher schema version is not an error; it is the expected signal that this license may contain claims from the future. The reader's job is to carry them, not to fear them.</p>
+<p>Feature evaluation is where default-deny becomes code. A capability is granted only if a matching gate is present and the SDK actually understands it; everything else — missing, unknown, wrong kind — resolves to not granted.</p>
+<p>Sources indicate that this single method closes both directions of the matrix. A new license carrying a gate an old SDK does not list in KnownFeatures returns false — the old client cannot turn on something it does not understand. An old license that predates a feature the new SDK now knows about simply has no claim for it, so the lookup misses and returns false — the customer is not retroactively granted a capability they never bought. Both failures land on the safe side without a single version comparison.</p>
+<p>The rules that keep this working over years are blunt:.</p>
+<p>In a recent development, deprecation, concretely, looks like this. Suppose seats (a scalar count) is being replaced by seat-policy (a richer object). During the overlap window the issuer mints both: old clients read seats and are happy; latest clients prefer seat-policy and fall back to seats when it is absent (an old license). The window stays open until the old-reading clients are gone.</p>
+<p>Two axes — client vintage against license vintage — give four cells, and a correct design has a defined, safe answer in every one.</p>
+<p>Sources indicate that the off-diagonal cells are the ones that bite in production, and both resolve to not granted rather than crash or wrongly granted. That is the entire payoff: the dangerous transitions degrade to the conservative answer instead of to an exception or a security hole.</p>
+<p>In a recent development, none of this works if adding a claim perturbs the bytes the signature covers. The claim list serializes canonically — keys in a defined order, one deterministic encoding — so that an old SDK and a new SDK compute the same byte string for the same license and both verify it. An unknown claim is just extra entries in that canonical list; it does not reorder or reshape the entries the old client does understand. Schema evolution and canonical serialization are the same contract viewed from two angles: additive rules keep the meaning readable, canonical bytes keep the signature stable. (The companion post on what a license signature is computed over covers the byte side in full.).</p>
+<p>In a recent development, honesty first. Fail-closed is safe but not free: a customer who genuinely bought a upcoming feature but is running an SDK too old to evaluate its gate will not get it until they upgrade. That is the correct trade-off for a security boundary, but it is a support cost, and your renewal and upgrade messaging has to account for it rather than pretend it away. Second, the discipline only holds if it is enforced at mint time — one code path that repurposes an existing key, or narrows a value shape, and an old client in the field starts reading garbage with no error to warn anyone. Treat the claim registry as an append-only, reviewed artifact, not a convenience. Third, "ignore unknown informational claims" assumes they are truly inert; if a future informational claim ever needs to change behavior, it was never informational and should have been a gate. The categorization is load-bearing, so get it right when the claim is born, because the signed Kind is not something you can take back from licenses already in the field.</p>
+<p>Sources indicate that A signed license cannot be edited and an offline client cannot be upgraded on demand, so a licensing schema that lives for years must be evolvable by design, not by deploy. Put the schema version inside the signature, keep the claim set open, let each claim's signed Kind decide its own default — informational ignored, feature gate failed closed — and only ever add, with an overlap window for anything you retire. Do that and the frightening cells of the compatibility matrix all collapse to the same safe answer, and you add capability to your product for years without ever scheduling a flag day.</p>
+<p id="sec-end-75275">Keyright ships these semantics in the SDK, and the free Community Edition reads the same signed, versioned claim set as the paid tiers. Download Keyright to build forward-compatible licensing into your .NET product.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/zero_heartbeat_06a3625d7a/evolving-a-license-schema-without-breaking-old-clients-1adj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="efficient-table-pre-training-without-real-data-an-introduction-to-77175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #77175. Efficient Table Pre-training without Real Data: An Introduction to TAPEX
+        </a>
+        
+        <a href="breaking-setfit-efficient-few-shot-learning-without-prompts-77133.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #77133. Breaking: SetFit: Efficient Few-Shot Learning Without Prompts
+        </a>
+        
+        <a href="license-to-call-introducing-transformers-agents-20-76874.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #76874. License to Call: Introducing Transformers Agents 2.0
+        </a>
+        
+        <a href="logging-ai-prompts-and-responses-in-java-without-leaking-sensitiv-76751.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #76751. Logging AI Prompts and Responses in Java Without Leaking Sensitive Data
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
