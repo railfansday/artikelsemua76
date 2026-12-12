@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idempotent order webhooks: three constraints, no queue required</title>
+    <meta name="description" content="According to recent reports, payment providers retry. Carriers retry. Your own worker retries when it times out halfway through. If a retried webhook can f">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/idempotent-order-webhooks-three-constraints-no-queue-required-88000.html">
+    <meta property="og:title" content="Idempotent order webhooks: three constraints, no queue required">
+    <meta property="og:description" content="According to recent reports, payment providers retry. Carriers retry. Your own worker retries when it times out halfway through. If a retried webhook can f">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fluxjkj99jgj0c7yahh17.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/idempotent-order-webhooks-three-constraints-no-queue-required-88000.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Idempotent order webhooks: three constraints, no queue required", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fluxjkj99jgj0c7yahh17.png"], "datePublished": "2026-12-12T05:20:21", "dateModified": "2026-12-12T05:25:22.133825", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/idempotent-order-webhooks-three-constraints-no-queue-required-88000.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Idempotent order webhooks: three constraints, no queue required</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 2 min read (498 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, payment providers retry.</li><li style='margin-bottom:6px;'>The fix is smaller than most teams expect: three constraints in the database, and a rule that the handler never trusts the payload's ordering.</li><li style='margin-bottom:6px;'>A "shipped" webhook arrives, the handler updates orders.status = 'shipped', and the response times out.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-88000"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-88000"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-88000"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Idempotent order webhooks: three constraints, no queue required" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fluxjkj99jgj0c7yahh17.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-88000">According to recent reports, payment providers retry. Carriers retry. Your own worker retries when it times out halfway through. If a retried webhook can flip an order into a state it should not be in, you do not have a webhook problem, you have a missing constraint.</p>
+<p>The fix is smaller than most teams expect: three constraints in the database, and a rule that the handler never trusts the payload's ordering.</p>
+<p>A "shipped" webhook arrives, the handler updates orders.status = 'shipped', and the response times out. The provider retries thirty seconds later. This time a "delivered" webhook has already landed, so the retry overwrites delivered with shipped, and the buyer's tracking page moves backwards.</p>
+<p>Recent findings suggest that nothing was lost. Nothing was duplicated. The state simply went back in time, which is worse, because now the buyer has a screenshot.</p>
+<p>Every inbound webhook gets a row keyed by something the sender guarantees unique, not something you generate:.</p>
+<p>The UNIQUE is the idempotency key. Insert with ON CONFLICT DO NOTHING and a duplicate delivery becomes a no-op instead of a second state transition. Note the shape of the key: order, type, and the sender's identifier. Keying on the sender's id alone breaks when the same provider id is reused across event types.</p>
+<p>In a recent development, do not write the status. Derive it from the newest event that is legal from the current state:.</p>
+<p id="sec-mid-88000">order_states is a view over the events, or a small table updated in the same transaction. Either way, the allowed transitions live in one place, and an event that arrives out of order is rejected instead of applied backwards.</p>
+<p>Retries arrive out of order; that is what retries are. Compare occurred_at from the sender, and keep a monotonic position per order:.</p>
+<p>This is the constraint teams skip, and it is the one that produces the "my order went backwards" bug report.</p>
+<p>Industry observers note that you do not need a queue to make this work, and you do not need exactly-once delivery, which no provider actually offers. You need a unique key, a legal-transition check, and a monotonic comparison. A plain HTTP handler inside a transaction is enough for a store doing thousands of orders a day.</p>
+<p>Industry observers note that you do need one operational habit: log every rejected event with its reason. Rejections are how you find out a provider changed its payload shape, and silence there is indistinguishable from a quiet day.</p>
+<p>In a recent development, replay the same webhook twice, in the same second, then replay the older one after the newer one. A correct system ends with the newer state, one row per unique event, and a rejection logged for the stale one. If the buyer's page can move backwards under that test, the constraints are not doing their job yet.</p>
+<p id="sec-end-88000">If you would rather not build the order desk yourself, GrowVai keeps the catalog, orders and customer history in one place. Start your store.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/grow_vai/idempotent-order-webhooks-three-constraints-no-queue-required-l4j" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="building-email-integrations-apis-webhooks-automation-and-delivera-89588.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89588. Building Email Integrations: APIs, Webhooks, Automation, and Deliverability
+        </a>
+        
+        <a href="argilla-24-easily-build-fine-tuning-and-evaluation-datasets-on-th-89564.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89564. Argilla 2.4: Easily Build Fine-Tuning and Evaluation Datasets on the Hub — No Code Required
+        </a>
+        
+        <a href="introducing-three-fresh-serverless-inference-providers-hyperbolic-89497.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89497. Introducing Three Fresh Serverless Inference Providers: Hyperbolic, Nebius AI Studio, and Novita 🔥
+        </a>
+        
+        <a href="what-to-get-right-before-you-ship-webhooks-89477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89477. What to get right before you ship webhooks
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

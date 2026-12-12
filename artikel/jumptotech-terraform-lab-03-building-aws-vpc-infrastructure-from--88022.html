@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JumpToTech — Terraform Lab 03 Building AWS VPC Infrastructure from Scratch</title>
+    <meta name="description" content="Project: EstateFlow Cloud Infrastructure Level: Beginner to Intermediate Duration: 3–4 hours Environment: AWS Region: us-east-1 Tools: Terraform, AWS CLI, ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/jumptotech-terraform-lab-03-building-aws-vpc-infrastructure-from--88022.html">
+    <meta property="og:title" content="JumpToTech — Terraform Lab 03 Building AWS VPC Infrastructure from Scratch">
+    <meta property="og:description" content="Project: EstateFlow Cloud Infrastructure Level: Beginner to Intermediate Duration: 3–4 hours Environment: AWS Region: us-east-1 Tools: Terraform, AWS CLI, ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjn3am6a2ndmw5v5a43i3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/jumptotech-terraform-lab-03-building-aws-vpc-infrastructure-from--88022.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "JumpToTech — Terraform Lab 03 Building AWS VPC Infrastructure from Scratch", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjn3am6a2ndmw5v5a43i3.png"], "datePublished": "2026-12-12T05:18:41", "dateModified": "2026-12-12T05:25:22.879239", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/jumptotech-terraform-lab-03-building-aws-vpc-infrastructure-from--88022.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>JumpToTech — Terraform Lab 03 Building AWS VPC Infrastructure from Scratch</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 7 min read (1447 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Project: EstateFlow Cloud Infrastructure
+Level: Beginner to Intermediate
+Duration: 3–4 hours
+Environment: AWS
+Region: us-east-1
+Tools: Terraform, AWS CLI, Terminal, AWS Console.</li><li style='margin-bottom:6px;'>You are a DevOps Engineer working for EstateFlow, a real estate technology company.</li><li style='margin-bottom:6px;'>Your organization intends to deploy a production application to AWS.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-88022"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-88022"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-88022"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="JumpToTech — Terraform Lab 03 Building AWS VPC Infrastructure from Scratch" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjn3am6a2ndmw5v5a43i3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-88022">Project: EstateFlow Cloud Infrastructure
+Level: Beginner to Intermediate
+Duration: 3–4 hours
+Environment: AWS
+Region: us-east-1
+Tools: Terraform, AWS CLI, Terminal, AWS Console.</p>
+<p>By the end of this lab, you will understand:.</p>
+<p>You are a DevOps Engineer working for EstateFlow, a real estate technology company.</p>
+<p>Your organization intends to deploy a production application to AWS.</p>
+<p>The application will have three layers:.</p>
+<p>Your manager has assigned you a ticket to create the networking foundation using Terraform.</p>
+<p>The infrastructure must support two Availability Zones, network isolation, secure communication, scalability, and future application deployment.</p>
+<p>You must create the infrastructure using Infrastructure as Code, not manually through the AWS Console.</p>
+<p>It has been revealed that the optional NAT Gateway provides outbound internet connectivity to both application subnets. Database subnets will not have a default internet route.</p>
+<p>For this educational lab, we use one optional NAT Gateway to reduce cost. A highly available production architecture commonly uses a NAT Gateway in each Availability Zone.</p>
+<p>If you receive an authentication error, configure your authorized AWS credentials or AWS profile before continuing.</p>
+<p>Never use root access keys or share AWS credentials.</p>
+<p>Check available Availability Zones.</p>
+<p>Important cost warning: NAT Gateways, public IPv4 addresses, and EC2 instances can generate charges. The optional paid resources are disabled by default. Enable them only with instructor approval and destroy them after testing.</p>
+<p>Create Terraform configuration files.</p>
+<p>Terraform reads all .tf files in the current root module as one configuration.</p>
+<p>Terraform does not execute these files alphabetically.</p>
+<p>It builds a dependency graph based on resource references.</p>
+<p>https://registry.terraform.io/providers/hashicorp/aws/latest/docs.</p>
+<p>The AWS provider allows Terraform to communicate with AWS APIs.</p>
+<p>Terraform Core does not directly create AWS resources.</p>
+<p>The AWS provider uses authenticated API requests to create, update, read, and delete resources.</p>
+<p>Replace your-name with your own name.</p>
+<p>Inspect downloaded dependencies.</p>
+<p>A Virtual Private Cloud is a logically isolated virtual network inside AWS.</p>
+<p>A VPC allows engineers to control:.</p>
+<p>A VPC is a regional resource. It can contain subnets in multiple Availability Zones within the same AWS Region.</p>
+<p>CIDR stands for Classless Inter-Domain Routing.</p>
+<p>CIDR defines an IP address range.</p>
+<p>AWS reserves five IPv4 addresses in each ordinary subnet.</p>
+<p>A /24 subnet therefore normally provides 251 assignable IPv4 addresses.</p>
+<p>Expected result in a fresh lab:.</p>
+<p>Verify the VPC in the AWS Console:.</p>
+<p>A subnet is a smaller network inside a VPC.</p>
+<p>Every AWS subnet belongs to exactly one Availability Zone.</p>
+<p>We use subnets to organize resources, control network routing, and distribute workloads across Availability Zones.</p>
+<p>A subnet with a route to an Internet Gateway.</p>
+<p>An EC2 instance also needs a public IP address and appropriate security rules to communicate directly with the IPv4 internet.</p>
+<p>A subnet without a direct route to an Internet Gateway.</p>
+<p>Private application resources can use a NAT Gateway for outbound IPv4 internet access.</p>
+<p>A subnet without a default internet route.</p>
+<p>It is intended for internal resources such as databases.</p>
+<p>Terraform understands that the VPC must exist before creating its subnets.</p>
+<p>This is called an implicit dependency.</p>
+<p>Expected result if the VPC already exists:.</p>
+<p>Verify the six subnets in the AWS Console.</p>
+<p>Industry observers note that important: At this stage, the subnet names describe their intended purpose. They do not become public or NAT-enabled until we configure their routing.</p>
+<p>An Internet Gateway is an AWS-managed networking component that allows communication between resources in a VPC and the internet when routing, addressing, and security rules permit it.</p>
+<p>An Internet Gateway is attached to a VPC, not directly to an EC2 instance or subnet.</p>
+<p>Does attaching an Internet Gateway automatically provide internet access to every resource inside the VPC?</p>
+<p>A route table contains rules that determine where network traffic should go.</p>
+<p>Each subnet uses one route table at a time.</p>
+<p>A route consists of a destination and a target.</p>
+<p>The local route allows routing within the VPC, subject to network security rules.</p>
+<p>The default route handles traffic that does not match a more specific route.</p>
+<p>Private application route table before NAT:.</p>
+<p>Verify route tables and subnet associations in the AWS Console.</p>
+<p>NAT stands for Network Address Translation.</p>
+<p>A public NAT Gateway allows resources in private subnets to initiate outbound IPv4 internet connections without requiring public IP addresses on those resources.</p>
+<p>It does not allow unsolicited inbound internet connections to private instances.</p>
+<p>An Elastic IP is a static public IPv4 address allocated to an AWS account.</p>
+<p>Our public NAT Gateway requires an Elastic IP.</p>
+<p>The count expression allows us to enable or disable resources using a Boolean variable.</p>
+<p>If the variable is false, Terraform creates zero NAT Gateways.</p>
+<p>If the variable is true, Terraform creates one NAT Gateway.</p>
+<p>Only with instructor approval, change terraform.tfvars:.</p>
+<p id="sec-mid-88022">The private application route table should now contain:.</p>
+<p>The database route table must remain without a default internet route.</p>
+<p>NAT Gateway charges apply while it exists, even if no application is using it.</p>
+<p>A Security Group is a stateful virtual firewall associated with network interfaces.</p>
+<p>It controls allowed inbound and outbound traffic.</p>
+<p>Stateful means that response traffic for an allowed connection is automatically permitted.</p>
+<p>A Network Access Control List is a stateless firewall applied at the subnet level.</p>
+<p>It supports allow and deny rules.</p>
+<p>Return traffic must be permitted by the applicable rules.</p>
+<p>The public Security Group allows HTTP traffic only from the student's configured public IP address.</p>
+<p>The application Security Group allows HTTP and backend traffic from resources associated with the public Security Group.</p>
+<p>The database Security Group allows PostgreSQL traffic only from resources associated with the application Security Group.</p>
+<p>Database response traffic for permitted connections is allowed because Security Groups are stateful.</p>
+<p>We do not expose PostgreSQL to the internet.</p>
+<p>For this lab, we retain the default VPC Network ACL and inspect its rules rather than creating a custom restrictive ACL that could accidentally interrupt connectivity.</p>
+<p>Store it in a terminal variable.</p>
+<p>If NAT is disabled, no active NAT Gateway is expected.</p>
+<p>This is an optional paid exercise, but it is required if you want to demonstrate actual application traffic rather than only inspect network configuration.</p>
+<p>The private instance will not have a public IP address.</p>
+<p>No inbound SSH access is required.</p>
+<p>Replace YOUR-PUBLIC-IP with your actual public IPv4 address.</p>
+<p>Do not use 0.0.0.0/0 for the test HTTP ingress rule.</p>
+<p>Wait several minutes for EC2 initialization and NGINX installation.</p>
+<p>Test communication with the private application through the public reverse proxy.</p>
+<p>The successful response demonstrates that the public instance can receive traffic and communicate with the private application.</p>
+<p>Successful installation on the private instance also provides evidence that outbound package-repository connectivity worked.</p>
+<p>According to recent reports, the database subnets and database Security Group are prepared for future RDS deployment. No database instance is created in this lab, so database application connectivity is not tested.</p>
+<p>Perform these exercises only in your own isolated lab environment.</p>
+<p>The application cannot be accessed through its public IP address.</p>
+<p>The public web server responds, but the private application endpoint returns an error.</p>
+<p>For a controlled failure, temporarily change the application HTTP ingress rule from port 80 to port 8080.</p>
+<p>Run terraform plan and terraform apply.</p>
+<p>Test the private application endpoint again.</p>
+<p>Restore port 80, apply the configuration, and verify recovery.</p>
+<p>Explain how you would investigate:.</p>
+<p>The application cannot connect to a future PostgreSQL database on port 5432.</p>
+<p>Explain how you would investigate:.</p>
+<p>This is a theoretical scenario because RDS is not deployed in this lab.</p>
+<p>Expected result after successful deployment with no configuration changes:.</p>
+<p>Terraform state records the relationship between Terraform resource addresses and actual infrastructure.</p>
+<p>Terraform state may contain sensitive information.</p>
+<p>Never commit state files to a public GitHub repository.</p>
+<p>The following file should normally be committed:.</p>
+<p>The dependency lock file helps maintain consistent provider versions across environments.</p>
+<p>Before completing the lab, verify:.</p>
+<p>AWS also creates default VPC networking resources, including a main route table, default Security Group, and default Network ACL.</p>
+<p>Do not leave paid lab resources running.</p>
+<p>Check Terraform-managed resources.</p>
+<p>Confirm that the strategy targets only your lab infrastructure.</p>
+<p>Review the destruction plan and enter:.</p>
+<p>Also verify in the AWS Console that your NAT Gateway, EC2 instances, and allocated Elastic IP have been removed.</p>
+<p>Never delete Terraform state before confirming successful infrastructure cleanup.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html.</p>
+<p>https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html.</p>
+<p>https://registry.terraform.io/providers/hashicorp/aws/latest/docs.</p>
+<p>Terraform Resource Dependencies:.</p>
+<p>https://developer.hashicorp.com/terraform/language/resources/behavior.</p>
+<p>Create a document in your individual Student Submissions folder.</p>
+<p>If you did not enable paid resources, explain the expected NAT and EC2 traffic flow instead of submitting invented connectivity results.</p>
+<p>The goal of this lab is not simply to create AWS resources.</p>
+<p>The goal is to understand how networking works, how infrastructure components communicate, how Terraform manages dependencies, and how DevOps Engineers investigate real infrastructure problems.</p>
+<p>Understand every resource, every configuration, every route, and every connection.</p>
+<p id="sec-end-88022">JumpToTech — Learn. Build. Troubleshoot. Explain.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jumptotech/jumptotech-terraform-lab-03-building-aws-vpc-infrastructure-from-scratch-1h6j" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-building-blocks-for-foundation-model-training-and-infere-89054.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89054. Breaking: Building Blocks for Foundation Model Training and Inference on AWS
+        </a>
+        
+        <a href="latest-update-building-a-better-bridge-prioritizing-infrastructur-85644.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #85644. Latest Update: Building a better bridge: Prioritizing infrastructure in a pre-K expansion
+        </a>
+        
+        <a href="latest-update-how-to-train-a-new-language-model-from-scratch-usin-90052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #90052. Latest Update: How to train a new language model from scratch using Transformers and Tokenizers
+        </a>
+        
+        <a href="industry-news-simple-considerations-for-simple-people-building-fa-90039.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #90039. Industry News: Simple considerations for simple people building fancy neural networks
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

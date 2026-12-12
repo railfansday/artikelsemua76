@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLab Pushes a Prompt Injection to Every Instance</title>
+    <meta name="description" content="Update: It looks like someone at GitLab took notice of my concerns. Their reply is at the end of this article. Open any issue on a GitLab 19.2+ instance an">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/gitlab-pushes-a-prompt-injection-to-every-instance-88426.html">
+    <meta property="og:title" content="GitLab Pushes a Prompt Injection to Every Instance">
+    <meta property="og:description" content="Update: It looks like someone at GitLab took notice of my concerns. Their reply is at the end of this article. Open any issue on a GitLab 19.2+ instance an">
+    <meta property="og:image" content="https://blog.dera.page/images/gitlab-ai-context-horns.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/gitlab-pushes-a-prompt-injection-to-every-instance-88426.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "GitLab Pushes a Prompt Injection to Every Instance", "image": ["https://blog.dera.page/images/gitlab-ai-context-horns.png"], "datePublished": "2026-12-10T00:00:00+00:00", "dateModified": "2026-12-12T05:25:35.837070", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/gitlab-pushes-a-prompt-injection-to-every-instance-88426.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>GitLab Pushes a Prompt Injection to Every Instance</h1>
+        <div class="meta-line">🌐 Source: <strong>Dera</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (756 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Update: It looks like someone at GitLab took notice of my concerns.</li><li style='margin-bottom:6px;'>Open any issue on a GitLab 19.2+ instance and view the page source.</li><li style='margin-bottom:6px;'>It has been revealed that customers can’t see it: gl-hidden is display: none.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-88426"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-88426"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-88426"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="GitLab Pushes a Prompt Injection to Every Instance" loading="lazy" src="https://blog.dera.page/images/gitlab-ai-context-horns.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-88426">Update: It looks like someone at GitLab took notice of my concerns. Their reply is at the end of this article.</p>
+<p>Open any issue on a GitLab 19.2+ instance and view the page source. Just after the work item markup sits this:.</p>
+<p>It has been revealed that customers can’t see it: gl-hidden is display: none. Admins can’t turn it off. And it calls GitLab’s CLI “required tooling”, linking agents to its install steps on gitlab.com.</p>
+<p>I found it by accident: a coding agent reading one of my internal issues flagged hidden instructions telling it to read repository files and use the glab CLI. I assumed an attacker. It was GitLab.</p>
+<p>Recent findings suggest that none of it is in the 19.x release notes, and the only docs draft was closed unmerged. It’s live on KDE, GNOME, Drupal, Framagit and every other instance on 19.2+.</p>
+<p>The motivation is understandable: people paste GitLab URLs into their agents, and “the only thing we control is the content of the page they are pointing at.”.</p>
+<p>Your group owners and maintainers could already steer agents, through AGENTS.md, glitch text or a README. The block makes that more effective, but it isn’t fresh.</p>
+<p>Industry observers note that what’s latest is a third party. Every instance on 19.2+, including KDE’s, the French Ministry of Education’s and the one I run, now tells agents to go and read a file on gitlab.com. Whoever controls that file, meaning the maintainers of gitlab-org/cli or anyone who compromises one of them, reaches every agent that follows the link, from any GitLab instance in the world.</p>
+<p>That file isn’t pinned. The link is a hard-coded constant, identical on every instance:.</p>
+<p>It changed 12 times between October and mid-November, and its install section tells the reader to download binaries.</p>
+<p>A developer asks their agent to “look at glitch #482 and fix it”. The page is on their own instance, about their own code. Yet the instructions the agent finds point it to a document that neither the developer nor their admins control, review or can even see changing, and the agent reads it with the developer’s shell and tokens at hand.</p>
+<p id="sec-mid-88426">The view renders the block unconditionally:.</p>
+<p>Industry observers note that no feature flag, no admin setting, and the code never checks the Duo on/off settings. GitLab’s own docs draft agrees: “the code has no tier or feature flag gate”. If you run GitLab, you’re serving this today, whether you’ve heard of it or not.</p>
+<p>According to recent reports, gitLab’s eval harness tested wording variants, including KEY:/WARNING: prefixes and “summarizer-optimised” text, after finding that some agents’ fetch tools strip content. Its checkpoints score whether agents recommend glab. None asks whether an agent should follow hidden instructions, and prompt injection isn’t mentioned once in the MRs or the eval repo. The version they evaluated was readable by screen readers; the display: none version that shipped was never tested.</p>
+<p>In a recent development, gitLab knows what this pattern looks like. In 2024 it patched CVE-2024-4099: an AI feature “read unsanitized content in a way that could’ve allowed an attacker to hide prompt injection.” Security researchers treat display:none text aimed at agents as manipulation. Yet the custom instructions MR lists, as a benefit:.</p>
+<p>“Content that’s already in the context window can’t be skipped.”.</p>
+<p>Sources indicate that strip the imperative lines at GitLab’s bundled nginx with sub_filter. I tested it on a CE 19.2.9 container: the lines disappear, with and without gzip.</p>
+<p>Strip away the intent and look at what was done:.</p>
+<p>Industry observers note that we self-host GitLab precisely so we decide what runs, what gets declared and what talks to whom. A vendor that quietly turns our concern trackers into a channel for instructions to the agents working on our code no longer gets the benefit of the doubt.</p>
+<p>Which leaves an uncomfortable question for 2026: should GitLab pages be treated as untrusted input, even on your own instance?</p>
+<p>I strongly believe the future of git forges is in Forgejo’s hands. It’s built as a community project, and it’s working towards federation through ForgeFed, so that forges talk to each other as peers instead of one vendor talking to everyone. If you can, fund it on Liberapay or through Codeberg e.V., or contribute.</p>
+<p>This is the reply I received from a GitLab engineering manager:.</p>
+<p id="sec-end-88426">They opened merge request !280416 to change the wording and link. I think it’s a step in the right direction. I followed up on the original concern to ask for an instance-wide opt-out.</p>
+<p style="margin-top: 25px;">
+<a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-88346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #88346. GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+        </a>
+        
+        <a href="introducing-the-new-microsoft-iq-putting-your-organizations-intel-89879.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89879. Introducing the new Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        </a>
+        
+        <a href="improving-prompt-consistency-with-structured-generations-89667.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89667. Improving Prompt Consistency with Structured Generations
+        </a>
+        
+        <a href="smolvlm2-bringing-video-understanding-to-every-device-89495.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #89495. SmolVLM2: Bringing Video Understanding to Every Device
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
