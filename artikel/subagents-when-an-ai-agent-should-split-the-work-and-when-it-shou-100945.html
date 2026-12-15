@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subagents: when an AI agent should split the work, and when it shouldn't</title>
+    <meta name="description" content="This is an English version of a guide I wrote in Danish: Subagenter: hvornår en AI-agent skal dele arbejdet op. A subagent is an AI agent that another agen">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/subagents-when-an-ai-agent-should-split-the-work-and-when-it-shou-100945.html">
+    <meta property="og:title" content="Subagents: when an AI agent should split the work, and when it shouldn't">
+    <meta property="og:description" content="This is an English version of a guide I wrote in Danish: Subagenter: hvornår en AI-agent skal dele arbejdet op. A subagent is an AI agent that another agen">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fruawseo11vr410jnxhxj.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/subagents-when-an-ai-agent-should-split-the-work-and-when-it-shou-100945.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Subagents: when an AI agent should split the work, and when it shouldn't", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fruawseo11vr410jnxhxj.jpg"], "datePublished": "2026-12-15T09:38:23", "dateModified": "2026-12-15T09:43:34.333157", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/subagents-when-an-ai-agent-should-split-the-work-and-when-it-shou-100945.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Subagents: when an AI agent should split the work, and when it shouldn't</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 18 min read (3521 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This is an English version of a guide I wrote in Danish: Subagenter: hvornår en AI-agent skal dele arbejdet op.</li><li style='margin-bottom:6px;'>A subagent is an AI agent that another agent hands a subtask to.</li><li style='margin-bottom:6px;'>On 22 October 2026, Anthropic wrote that this is often the wrong way to go.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-100945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-100945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-100945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Subagents: when an AI agent should split the work, and when it shouldn't" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fruawseo11vr410jnxhxj.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-100945">This is an English version of a guide I wrote in Danish: Subagenter: hvornår en AI-agent skal dele arbejdet op.</p>
+<p>A subagent is an AI agent that another agent hands a subtask to. It works in its own context and sends back only a short answer. That sounds like a sensible way to divide work, so a lot of people build one subagent per role or department: one for sales, one for finance, one for customer service, and a boss agent on top that hands out the tasks.</p>
+<p>On 22 October 2026, Anthropic wrote that this is often the wrong way to go. Their team compared agent setups at several large customers. A single agent with skills often gave better answers than both one giant prompt and a group of subagents. It was often cheaper and faster too. Anthropic names the mistake directly: the agents become "a copy of their org chart".</p>
+<p>It has been revealed that I found the article through Ray Amjad's video about it. Ray builds with coding agents and teaches it. He walks through the article, tries the advice on his own setup and indicates what it means when the agents write code. The research is Anthropic's. Several of the examples here, and the one question that settles most cases, come from Ray.</p>
+<p>Sources indicate that this is for you if you build agents, or if you've been handed "one agent per department" as a blueprint and need to decide whether it's a good one. You get the rule for when to split the work, the three situations where a subagent is the right call, and how to set one up in Claude Code.</p>
+<p>What is a subagent? A helper agent with its own context window, its own instructions and its own tools. It solves a subtask and returns a summary.</p>
+<p>Recent findings suggest that what's the mistake? Splitting agents by role or department. Then they have to pass knowledge to each other, and something gets lost every time.</p>
+<p>Sources indicate that what do you do instead? Build one agent and give it skills and tools that it loads when it needs them.</p>
+<p>Recent findings suggest that when is a subagent right? When the work needs fresh eyes. When several independent tasks can run at the same time. And when one agent measurably gets worse from holding everything.</p>
+<p>What's the question that decides it? Would what the main agent already knows help, hurt, or not matter?</p>
+<p>The same customer agent, built two ways (the orders, shipping and returns example comes from Anthropic's article):.</p>
+<p>In a recent development, A subagent has three things it doesn't share with the main agent: its own context window, its own instructions and its own tools. The main agent gives it a task. The subagent searches, reads and works. At the end it sends back a summary. Everything it read along the way stays with it.</p>
+<p>According to recent reports, that's useful for one reason. An agent that reads 40 files itself to find one answer fills its context with text it will never need again. Claude Code's own documentation puts it like this: use a subagent when a side task would flood the conversation with search results, logs or files you won't reference again.</p>
+<p>But the summary is also the weakness. The main agent only sees what the subagent chooses to report. If an crucial detail got cut, the main agent doesn't know. Every time work is split, something is lost in the handoff.</p>
+<p>There's an old rule in software called Conway's law. Melvin Conway put it this way in 1967: organizations that design systems are constrained to produce designs that copy their own communication structure. Six teams build six parts, whether or not the problem naturally falls into six parts.</p>
+<p>The same thing happens with agents. Anthropic describes how it usually goes at a large manufacturer. They want one customer agent that can answer anything. Each product has its own team, so each team builds its own agent. The shipping team builds a shipping agent with access to the carriers. The orders team builds an order agent. The returns team builds an agent that can move money. Finally a central team builds a boss agent on top to route the questions.</p>
+<p>It looks simple. Anthropic lists five problems:.</p>
+<p>Recent findings suggest that one tech giant had a dozen specialist agents behind its customer agent. They made it hard to keep a consistent tone with customers, and response times got long enough that users noticed.</p>
+<p>Anthropic calls it a "telephone game". Every handoff loses a bit of what the first person knew. (AI-generated illustration.).</p>
+<p>According to recent reports, this isn't only a big-manufacturer problem. It shows up when one person builds their own team of agents: a "CTO agent", a "security agent", a "QA agent", each with its own personality. It looks like an organization. But it's still one model being told to pretend it's someone else.</p>
+<p>In a recent development, anthony Morris, who built Claude Code for desktop at Anthropic, wrote on 12 October 2026 that he doesn't want to steer agents with personas: "If intelligence is truly super there should be no need for roles. Smart generalists rule the world." A colleague at Anthropic replied that personas will soon be an anti-pattern.</p>
+<p>Sources indicate that ray tried it on himself. For a while he rebuilt his setup around personas: a chief of staff talking to a QA agent, a security agent, an analyst, a builder, a reviewer and more. He tried merging roles and removing some. Then he asked Claude to compare the old and the latest setup based on his past sessions. The answer: he got less done, quality was the same, and cost per change hadn't moved. The new layers added nothing, but the coordination cost extra. He went back to the old setup.</p>
+<p>In a recent development, on 18 October I wrote on LinkedIn that I think setting up AI agents as an organization is a bad idea. It looks like the future, but it's today's org chart with new names in the boxes. You hold on to the organization you have and put an agent in each box. And when the agents start talking to each other, nobody owns what happens between them. I gave my opinion, but not the explanation.</p>
+<p>Industry observers note that four days later Anthropic published the explanation. It lands in the same place: the specialists shouldn't go away. They should own their skills and tools, and a small team should own the whole. That's the same as asking who owns which work, and what that person can get done with an agent next to them.</p>
+<p>In a recent development, the alternative isn't one giant prompt with everything in it. It's one agent that only sees short descriptions of its skills and tools, and loads the full thing when it needs it. That's called progressive disclosure. If skills are newly introduced to you, I've written a series on Claude Code skills (in Danish).</p>
+<p>Anthropic gives three reasons it works.</p>
+<p>In a recent development, shared context gives better answers. An agent that has seen the result of every step can connect them. That beats a stack of summaries from subagents. It also means fewer handoffs where something can get lost.</p>
+<p>Ray's video is an example of this itself. It's animated by Claude. Before, the videos were split into 30 to 60 second clips with one agent per clip. The result didn't hang together, because no agent saw the whole video. When a boss agent got to see everything, things got lost between it and the clip agents instead. It also took longer. One agent making the whole video did better.</p>
+<p>Skills keep the context lean. The old reason to split work was that one agent couldn't hold the instructions for everything. With skills it doesn't have to hold them all at once. Anthropic writes that they cut more than 80 percent of Claude Code's standing instructions for the newest models, partly by letting skills and tools be loaded on demand.</p>
+<p>In a recent development, the models got better. From Opus 4.5 on, models could handle far more in one agent than most people expected. Newer models check their own work as they go, if they have the tool for it. Anthropic writes that rigid multi-agent structures were often what held a new model back. The new model could do more, but the structure didn't let it.</p>
+<p>In a recent development, rich Sutton described the same pattern in 2019 in his essay The Bitter Lesson. His point was that general methods that use more compute win in the long run over methods where people have built their own knowledge into the system. By knowledge he means ideas about how the system should think, not facts about your situation, which the AI still needs. Anthropic's advice is a latest example of that lesson. An organization of agents is a human idea of how the work should be divided. The model can often do that better itself.</p>
+<p>It has been revealed that one person who owns the whole case, and pulls the binder he needs when he needs it. That's the idea behind skills. (AI-generated illustration.).</p>
+<p>That objection always comes up. Doesn't an agent get dumber when it has read too much? It can, and it has a name: context rot. But Anthropic is precise here. It has to be a measurable drop in quality, not a feeling.</p>
+<p>Ray claims he hasn't seen numbers from the model companies behind the 150,000 token limit that a lot of people quote. Maybe it held for older models. With Opus 5.5 he regularly runs up to 400,000 or 500,000 tokens and still gets good results. That's his experience, not a measurement. But it points the same way as Anthropic: the limit moves with every new model.</p>
+<p>If you shouldn't split by role, what should you split by? Anthropic's answer is context. Give each subagent a task that needs little from the rest of the system and can hand back a short answer.</p>
+<p>Ray turns that into one question you can ask about every subtask:.</p>
+<p>Would what the main agent already knows help with this task, hurt it, or not matter?</p>
+<p>It has been revealed that this example is constructed. A machine shop with 60 employees wants an agent to write quotes. The org chart would give you four agents: a sales agent for the text, a costing agent for the price, a production agent for the delivery time and a legal agent for the terms.</p>
+<p id="sec-mid-100945">Halfway through, the costing agent discovers the customer wants stainless steel, not regular steel. That changes the price. It also changes the delivery time, because the steel has to be ordered in. If the production agent doesn't hear about it, the quote states four weeks instead of six. The sales agent writes a cover letter about something none of them has seen as a whole.</p>
+<p>Sources indicate that with the question, it looks different. Price, delivery time, terms and letter hang together. What the agent learns about the steel has to be used in all four places. One agent should do that, with skills for costing, production planning and terms. Two tasks, on the other hand, benefit from not knowing anything:.</p>
+<p>Sources indicate that ray's video has a software example that shows the same thing. A backend agent decides halfway through to store email addresses in lowercase. The frontend agent never hears about it. Suddenly "Ray" and "ray" are two different users.</p>
+<p>Recent findings suggest that anthropic isn't against subagents. They write that subagents are good for verification, for parallel work and for giving parts of the work different permissions. They use them in their own research system. These are the three situations where it holds up.</p>
+<p>An agent that checks its own work has the same blind spots it had when it did the work. A check should be done by someone who hasn't seen the reasoning. Anthropic calls this "black-box verification" and the pattern "generator-verifier": one makes, another checks.</p>
+<p>Ray has written this into his skill task-lifecycle, which takes a task from code to finished change. One agent builds and gets all the fixes back. But the one that checks is always a latest agent: "a builder checking its own work proves nothing". I do the same in my own setup, which I've described in my AI setup (in Danish).</p>
+<p>It has been revealed that that also gives a rule for what the checker should get. Ray separates two kinds. The one that reviews the change gets only the original task and the result. The one that tests gets even less: only what to try out, the way a user would.</p>
+<p>Industry observers note that when several tasks don't need each other, they can run at the same time. Each gets its own context, and the context can be thrown away once the answer is in. Research is the typical example: "How do other companies do this?" needs nothing from your own conversation.</p>
+<p>Sources indicate that three errands that don't depend on each other. Each comes back with a short note. (AI-generated illustration.).</p>
+<p>In a recent development, if one agent gets measurably worse from everything it holds in context, split. The same goes if it struggles to pick the right tool, or if its instructions contradict each other. Anthropic writes that tool selection typically degrades once an agent has more than 30 to 50 tools to choose from.</p>
+<p>The drop has to be measurable. That takes a test to measure against, which comes further down.</p>
+<p>Claude Code's documentation indicates the same in plain terms:.</p>
+<p>The speed point is because a subagent starts from scratch. It has to find its own context, and that takes time.</p>
+<p>Subagents aren't free. Each one burns its own tokens while it works. Often it has to read things the main agent already read. And the summaries it sends back take up space too.</p>
+<p>Toby Ord, a philosopher at Oxford, has done the math on large groups of agents working on the same problem. He finds that four agents use about twice as many tokens as one agent to reach the same level. Sixteen agents use about twice as many again. In return it's faster. Going from one to four agents roughly halves the time at double the cost. He writes: "The most key answer is speed.".</p>
+<p>Recent findings suggest that parallel subagents buy you time. They don't buy you quality. If time doesn't matter, one agent is the cheapest choice.</p>
+<p>Sources indicate that anthropic's article is about customer-facing agents. But the rule also applies when agents like Claude Code and Codex write code. The second half of Ray's video is about that, and two mistakes keep coming up.</p>
+<p>In a recent development, mistake 1: the initiative gets chopped into small tasks. You write a description of what to build. An agent splits it into 5, 10 or 20 small tasks. Each task gets a newly introduced agent with an empty context. It looks tidy. But every agent starts from zero. It has to read the code and learn the same things the others already learned. And agent number seven doesn't know what agent number three found out.</p>
+<p>According to recent reports, no spec is complete. One agent that builds the whole thing discovers the gaps and corrects itself along the way. The correction carries through the rest of the work. I don't split the task up either. Often the reason people do is fear of that 150,000 token limit mentioned above.</p>
+<p>Recent findings suggest that mistake 2: the small tasks run in parallel. Once the task is chopped up, it's tempting to let a boss agent start them all at once. It should be faster. But tasks often look independent without being independent. They're connected in ways nobody can see up front. And the boss agent isn't good at judging that.</p>
+<p>Industry observers note that toby Ord has a number for this. He borrows it from economists, who call it the "stepping on toes" parameter. It measures how far a task can be split before people get in each other's way. For coding tasks, AI agents land around the same level as a team of humans. You wouldn't put 15 to 20 developers on one feature either.</p>
+<p>In a recent development, there are still subagents. But only for the tasks where what the main agent knows would hurt or not matter. Maybe even that gets simpler. The next generation of models may be able to check its own work in the same conversation.</p>
+<p>When a latest model comes out, delete some of your setup. What helped an old model can hold a new one back. Ray makes his two development skills shorter with every model. Anthropic has made a skill, /claude-api prompt-audit, that finds instructions written for older models.</p>
+<p>Claude Code has three built-in subagents. Explore searches your files and is read-only. Strategy researches in plan mode and is also read-only. general-purpose can do everything. Claude uses them on its own when it makes sense. You can also ask: "Use a subagent to find every place we calculate VAT.".</p>
+<p>According to recent reports, if you keep asking for the same kind of helper with the same instructions, make it a fixed subagent. It's a Markdown file in .claude/agents/ in the project, or in ~/.claude/agents/ if it should apply to all your projects. Here's a read-only checker:.</p>
+<p>As of October 2026, a subagent can start its own subagents, up to three levels deep, with up to 20 running at once. Both limits can be changed. That's not a recommendation to use them to the full.</p>
+<p>According to recent reports, A subagent only knows what you write to it. It hasn't seen your conversation. The most common mistake is a one-line task where the rest lives in the main agent's head. When you ask Claude to use a subagent, ask it to write the brief like this:.</p>
+<p>A subagent that gets your hypothesis along with the task usually comes back and confirms it.</p>
+<p>According to recent reports, plenty of companies have already built the boss agent with specialists underneath. Anthropic doesn't recommend tearing it all down at once. They recommend folding it together one agent at a time and measuring as you go.</p>
+<p>Sources indicate that anthropic has its own example of why step 5 matters. On a test customer service setup they merged two agents. It got faster. But a process that had worked broke. The main agent had its own access to the order system and answered delivery date questions without asking the shipping specialist. The failure only showed up in one out of two runs. So run each task more than once.</p>
+<p>Industry observers note that once the agents are folded in, each team no longer owns an agent. It owns its skills and its tools. Anthropic recommends one owner per team for its skills. A small central team owns the instructions and the quality of the whole, and approves upcoming skills, tools and tests before they go into use.</p>
+<p>Approvals belong in the tool, not in an agent. A tool that can refund money checks for itself whether the user is allowed, and whether the amount needs a human to approve it. Then one agent can serve users with different permissions. A tool like Executor can do this. It puts all tools behind one endpoint and has rules for what can happen automatically, what needs approval and what's blocked.</p>
+<p>In a recent development, I work with agents every day, and most of what I've described in my AI setup fits the rule. I use subagents for two things.</p>
+<p>Sources indicate that A check with fresh eyes. The agent that built something is not the one that checks it. Usually it's OpenAI's Codex that reviews the work, because two models from two vendors catch different mistakes.</p>
+<p>In a recent development, the massive and simple. When I get back from a trip, I've photographed receipts along the way. Most of a trip's photos aren't receipts. A small, cheap model goes through all of them and writes down which files are receipts and what's on them. The big model only looks at the photos the small one flagged and checks the numbers. The context from all those photos never becomes part of the main conversation.</p>
+<p>Everything else is one agent in one conversation, from plan to finished change. I don't split the task into small tasks. The one that intends is also the one that executes. What I correct gets written into a skill, so the next conversation follows it from the start.</p>
+<p>Industry observers note that the machine shop and quote example is constructed. The orders, shipping and returns example and the email address example are Anthropic's and Ray Amjad's. The receipts are from my own work. The illustrations are AI-generated and don't depict real people or companies.</p>
+<p id="sec-end-100945">Originally published in Danish at kristianprimdal.dk, where I write guides on building with AI agents.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/kristianprimdal/subagents-when-an-ai-agent-should-split-the-work-and-when-it-shouldnt-5gim" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-the-upcoming-microsoft-iq-putting-your-organizations--102930.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #102930. Introducing the upcoming Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        </a>
+        
+        <a href="designing-the-hf-cli-as-an-agent-optimized-way-to-work-with-the-h-102019.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #102019. Designing the hf CLI as an agent-optimized way to work with the Hub
+        </a>
+        
+        <a href="should-you-pick-a-work-culture-that-matches-your-personality-101609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #101609. Should you pick a work culture that matches your personality?
+        </a>
+        
+        <a href="breaking-should-you-split-that-task-a-practical-guide-to-sub-agen-101593.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #101593. Breaking: Should You Split That Task? A Practical Guide to Sub-Agents in AI Coding Tools
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
