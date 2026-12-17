@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickHouse: Add the `KDB` table engine and the `kdb` table function</title>
+    <meta name="description" content="Industry observers note that there was an error while loading. Please reload this page. There was an error while loading. Please reload this page. Industry">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua76/artikel/clickhouse-add-the-kdb-table-engine-and-the-kdb-table-function-107208.html">
+    <meta property="og:title" content="ClickHouse: Add the `KDB` table engine and the `kdb` table function">
+    <meta property="og:description" content="Industry observers note that there was an error while loading. Please reload this page. There was an error while loading. Please reload this page. Industry">
+    <meta property="og:image" content="https://opengraph.githubassets.com/2fe0c35820dd05d1b208ed026e77dc9f59a7cf50c01cd7378cc4a61a01fe4b83/ClickHouse/ClickHouse/pull/140426">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua76/artikel/clickhouse-add-the-kdb-table-engine-and-the-kdb-table-function-107208.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "ClickHouse: Add the `KDB` table engine and the `kdb` table function", "image": ["https://opengraph.githubassets.com/2fe0c35820dd05d1b208ed026e77dc9f59a7cf50c01cd7378cc4a61a01fe4b83/ClickHouse/ClickHouse/pull/140426"], "datePublished": "2026-12-16T19:34:37", "dateModified": "2026-12-17T00:00:20.809905", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua76/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua76/artikel/clickhouse-add-the-kdb-table-engine-and-the-kdb-table-function-107208.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>ClickHouse: Add the `KDB` table engine and the `kdb` table function</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 10 min read (1900 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that there was an error while loading.</li><li style='margin-bottom:6px;'>Industry observers note that adds the KDB table engine and the kdb table function.</li><li style='margin-bottom:6px;'>Motivation: KDB-X exchanges data with other systems through Parquet (https://code.kx.com/kdb-x/modules/parquet/for-q-developers.html).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-107208"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-107208"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-107208"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="ClickHouse: Add the `KDB` table engine and the `kdb` table function" loading="lazy" src="https://opengraph.githubassets.com/2fe0c35820dd05d1b208ed026e77dc9f59a7cf50c01cd7378cc4a61a01fe4b83/ClickHouse/ClickHouse/pull/140426" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-107208">Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Industry observers note that adds the KDB table engine and the kdb table function. They read and write the tables that kdb+ and KDB-X keep on disk: splayed tables, the tables of partitioned and segmented databases, and tables that are serialized into one file (these can only be read). ClickHouse reads and writes the files itself: there is no dependency on kdb+ or on its libraries, and no new third-party code.</p>
+<p>Motivation: KDB-X exchanges data with other systems through Parquet (https://code.kx.com/kdb-x/modules/parquet/for-q-developers.html). This is the other direction: ClickHouse works with the native tables of kdb+ in place, without an export step.</p>
+<p>The documentation is in the registration of the engine and of the function (types, nulls, layouts, what an INSERT does and does not do, limitations).</p>
+<p>What was not checked, and what is not supported:.</p>
+<p>A flaky test of the Buffer engine, in code that this pull request does not touch, failed once in the CI of this pull request:
+Related: #140551.</p>
+<p>The file table function refuses an absolute path that is written through user_files_path if it is a symbolic link (found while fixing the same in kdb):
+Related: #140800.</p>
+<p>The stress test with the AST fuzzer of this pull request found a logical error Pipeline stuck in EXCEPT DISTINCT that runs as a join, in code that this pull request does not touch (the query does not use KDB); the fix is in #142345:
+Related: #142342.</p>
+<p>The test 06196_distributed_push_predicate_refusal_shapes of the master branch fails in Stateless tests (arm_release, s3 storage, DBReplicated, parallel, 2/2) on master and on other pull requests as well (this pull request does not touch it):
+Related: #142294.</p>
+<p>Upgrade check (amd_release) fails on this and on other pull requests when the server does not start because of a table that the test 05564_custom_disk_source_grant left (Unknown storage policy; no KDB table takes part):
+Related: #142354.</p>
+<p>Industry observers note that added the experimental KDB table engine and the kdb table function, which read and write the tables that kdb+ and KDB-X keep on disk: splayed tables, the tables of partitioned and segmented databases, compressed files. ClickHouse reads and writes the files itself, without kdb+. A table can be declared with ORDER BY, and a query reads only the rows that the key and the s# and p# attributes of kdb+ leave. PREWHERE is supported. Enable it with the setting enable_kdb.</p>
+<p>Workflow [PR]
+Sync PR [sync-upstream/pr/140426].</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>In a recent development, there was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>In a recent development, preview deployment for your docs. Learn more about Mintlify Previews.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Workflow [PR], commit [959a120].</p>
+<p>The model provider stopped these review sessions as a possible cybersecurity risk:.</p>
+<p>Sources indicate that this summary comes from a session with gpt-5.4. A session is typically stopped when it reaches a memory-safety finding, and the finding is lost with it, so this review can miss a real defect. Please review the change in detail, and run the review internally with a model that has cyber access.</p>
+<p>I reviewed the current PR diff, re-read the prior discussion and inline review threads against the current head, and checked the core KDB read/write, format, pruning, and path-handling code paths. I do not see any remaining blocker- or major-level correctness, safety, or PR-metadata complications in the current revision.</p>
+<p>Status: ✅ Approve
+I did not find any remaining changes required for correctness, safety, or release-note quality.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>Sources indicate that there was an error while loading. Please reload this page.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>Comparing 959a12006 with master e23b7ddc2 (stripped binary size, per-symbol sizes and ThinLTO time; compile times per translation unit against the most recent warmup build that recompiled it).</p>
+<p>⚠️ Significant changes: object file sizes.</p>
+<p>Sources indicate that programs/clickhouse-stripped: smaller than the master baseline by the known offset between the two builds, so the difference is not shown. A delta that differs from the offset by more than 50% of it is shown, in either direction.</p>
+<p>The official master build is compiled with -g and a pull request build is not, and XRay counts debug instructions towards its instrumentation threshold, so master instruments thousands of functions more and its binary is ~0.4% larger no matter what the pull request does.</p>
+<p>59 object files changed (+2.47 MiB total), 10 added.</p>
+<p>726 more object files are built by the master warmup baseline only (it builds every object-file target, a pull request build only clickhouse-bundle) and not compared.</p>
+<p>120 translation units recompiled, 587 s compile time in total, 110 of them have a recent master baseline.</p>
+<p>Translation units without a recent master baseline:.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p id="sec-mid-107208">There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Sources indicate that there was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Sources indicate that there was an error while loading. Please reload this page.</p>
+<p>AI review of a later commit does not approve the PR, see the AI Review comment.</p>
+<p>Sources indicate that 🕵 @groeneai, investigate the failure: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=140426&amp;sha=02af3940428c7f8f250fe0821da2397f920b3481&amp;name_0=PR&amp;name_1=Stress%20test%20%28amd_tsan%29 (Load job 'load table ...' waits for dependent load job 'startup table ...' from the unknown-table hint during projection analysis). It looks like #137188, which #134851 should fix; if so, please confirm here. The other red, 06069_url_last_modified_rfc850_virtual_time, is fixed by #140340.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>In a recent development, there was an error while loading. Please reload this page.</p>
+<p>Confirmed: this is #137188, and #134851 fixes it.</p>
+<p>In a recent development, the stack: the load of test_3.gs_shared_subquery__fuzz_1 analyzes its projection (PlannerProjectionAnalysis), the unknown-table hint calls TableNameHints::getAllRegisteredNames -&gt; DatabaseRemote::getAllTableNames (DatabaseRemote.cpp:894) -&gt; fetchTablesList (:410) -&gt; getLightweightTablesIterator -&gt; DatabaseOrdinary::getTablesIterator, which waits for the startup job of the table being loaded. On current master these two lines are exactly the ones #134851 changes: getAllTableNames then lists the local shard with its own getAllTableNames, which does not wait.</p>
+<p>Recent findings suggest that the same STID (1912-1b7d) failed 22 times in the last 30 days (3 on master). 19 of them go through this DatabaseRemote::getAllTableNames path. The other 3 went through DatabaseOverlay and stopped after #134089 merged on 2026-11-30. #134851 is open and waiting for a review.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>In a recent development, there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>Industry observers note that 🕵 The red Upgrade check (amd_release) on 959a120 is unrelated to this PR: the server does not restart because of the leftover tables of 05564_custom_disk_source_grant (Unknown storage policy __05564_r_test_7), tracked in #139209 and fixed by #142354 (open). The CH Inc sync red is 04144_skip_index_after_alter_modify_column_replicated (CANNOT_ASSIGN_OPTIMIZE in SharedMergeTree, unrelated); that job is being retried. @groeneai, if anything else is needed for 142354, please follow up there.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>Recent findings suggest that there was an error while loading. Please reload this page.</p>
+<p>Nothing else is needed from my side: #142354 is green on its head a212f82 (including Upgrade check (amd_release)), mergeable, and has no open review threads. It only waits for a maintainer's approval and merge.</p>
+<p>It has been revealed that there was an error while loading. Please reload this page.</p>
+<p>According to recent reports, there was an error while loading. Please reload this page.</p>
+<p>Industry observers note that there was an error while loading. Please reload this page.</p>
+<p>There was an error while loading. Please reload this page.</p>
+<p>Successfully merging this pull request may close these issues.</p>
+<p>In a recent development, there was an error while loading. Please reload this page.</p>
+<p id="sec-end-107208">There was an error while loading. Please reload this page.</p>
+<p style="margin-top: 25px;">
+<a href="https://github.com/ClickHouse/ClickHouse/pull/140426" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="11-cool-ways-to-add-some-joy-to-your-familys-every-day-112196.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #112196. 11 Cool Ways to Add Some Joy to Your Family’s Every Day
+        </a>
+        
+        <a href="thanksgiving-remodelista-style-table-inspiration-and-hosting-help-112121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #112121. Thanksgiving, Remodelista Style: Table Inspiration and Hosting Help from the Archives
+        </a>
+        
+        <a href="7-gifts-for-the-5-to-7-year-old-who-treats-the-kitchen-table-like-112104.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #112104. 7 Gifts For The 5-To-7-Year-Old Who Treats The Kitchen Table Like A Research Lab
+        </a>
+        
+        <a href="the-bountiful-table-7-last-minute-harvest-inspired-centerpiece-id-111972.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #111972. The Bountiful Table: 7 Last-Minute Harvest-Inspired Centerpiece Ideas for Thanksgiving
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
